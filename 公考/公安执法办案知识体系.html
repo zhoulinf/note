@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b5d4f">
+<title>公安执法办案知识体系｜行政治安 · 刑事 · 刑法基础</title>
+<style>
+:root{
+  --ink:#1b2320; --sub:#5c6a63; --line:#e6e8e3; --paper:#f4f5f2; --card:#fff;
+  --primary:#2b5d4f; --primary-2:#3d7a67; --primary-dark:#1f4438;
+  --accent:#a8543a; --accent-soft:#fbf2ee;
+  --highlight:#fcefae;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  background:radial-gradient(900px 320px at 50% -120px,#e8eee9,transparent 70%), var(--paper);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans SC","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.78; letter-spacing:.01em;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+}
+mark{background:var(--highlight); color:#7a5a12; padding:0 3px; border-radius:4px; font-weight:600}
+b,strong{font-weight:700}
+a{color:var(--primary); text-decoration:none}
+.wrap{max-width:760px; margin:0 auto; padding:0 14px}
+
+/* ---------- 顶部 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3); backdrop-filter:blur(12px) saturate(1.3);
+  border-bottom:1px solid #e4e7e2; padding:12px 14px 8px;
+}
+.topbar::before{
+  content:""; position:absolute; left:0; top:0; height:3px; width:100%;
+  background:linear-gradient(90deg,#2b5d4f,#7ba894 45%,#c9a061);
+}
+.topbar h1{font-size:16.5px; margin:0; font-weight:700; color:var(--primary-dark); letter-spacing:.05em}
+.topbar p{margin:3px 0 0; font-size:12px; color:var(--sub)}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:9px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{
+  flex:0 0 auto; display:block; padding:5px 12px; border-radius:999px;
+  background:#f3f5f2; border:1px solid #dfe4dd; color:#3a4a42; font-size:13px; line-height:1.4;
+}
+.chips a:active{background:#e6ece7; border-color:#cfe0d6}
+
+/* ---------- 章节 ---------- */
+section.chapter{
+  background:var(--card); border:1px solid #e8eae5; border-radius:var(--radius);
+  margin:14px 0; padding:18px 15px 20px; scroll-margin-top:112px;
+  box-shadow:0 1px 2px rgba(27,35,32,.04), 0 10px 26px -20px rgba(27,35,32,.45);
+}
+h2.ch{
+  font-size:18px; margin:0 0 6px; line-height:1.45; display:flex; align-items:center; gap:10px;
+  padding-bottom:11px; border-bottom:1px solid #e8eae5; color:var(--primary-dark);
+}
+h2.ch .num{
+  flex:0 0 auto; width:27px; height:27px; border-radius:8px; color:#fff;
+  background:linear-gradient(145deg,#3a7463,#22463b);
+  font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 6px -2px rgba(34,70,59,.6);
+}
+h2.ch .txt{flex:1 1 auto}
+h3.sub{
+  font-size:16px; margin:24px 0 8px; padding-left:11px; border-left:3px solid #95b8a8;
+  line-height:1.5; font-weight:700; color:#22463b;
+}
+h3.sub span.no{color:var(--accent); font-size:12.5px; margin-right:7px; font-weight:700; letter-spacing:.02em}
+h4{font-size:14px; margin:15px 0 6px; color:var(--primary); font-weight:700}
+p{margin:9px 0}
+ul,ol{margin:8px 0; padding-left:1.25em}
+li{margin:5px 0}
+.lead{color:var(--sub); font-size:14px; margin:6px 0 12px}
+
+/* ---------- 表格 ---------- */
+.tb{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:11px 0; border:1px solid #e4e9e3; border-radius:12px; background:#fff}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:13px; line-height:1.62}
+th,td{padding:9px 10px; text-align:left; vertical-align:top; border-bottom:1px solid #e9ece6}
+th{background:#f2f6f3; color:#24483c; font-weight:700; white-space:nowrap; font-size:12.5px; border-bottom:1px solid #dde5de}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafcfa}
+td strong,th strong{color:var(--primary-dark)}
+td mark{font-size:12.5px}
+
+/* ---------- 提示块 ---------- */
+.note{
+  margin:12px 0; padding:11px 12px 11px 13px; border-radius:3px 11px 11px 3px;
+  border-left:4px solid #9aa9a1; background:#f6f8f6; font-size:14px;
+}
+.note .lb{display:block; font-weight:700; margin-bottom:5px; color:#33443d; font-size:13.5px}
+.note p{margin:4px 0}
+.note ol,.note ul{margin:4px 0}
+.note.warn{border-left-color:var(--accent); background:var(--accent-soft)}
+.note.warn .lb{color:#96462f}
+.note.tip{border-left-color:var(--primary); background:#f0f6f3}
+.note.tip .lb{color:#24544a}
+.note.gray{border-left-color:#b3bbb5; background:#f7f8f7}
+
+/* ---------- 流程图 ---------- */
+.steps{counter-reset:s; margin:14px 0 6px}
+.step{
+  position:relative; padding:10px 11px 10px 44px; margin:0 0 9px; background:#f6f9f7;
+  border:1px solid #dfe8e2; border-radius:10px; font-size:14px;
+}
+.step::before{
+  counter-increment:s; content:counter(s);
+  position:absolute; left:9px; top:9px; width:24px; height:24px; border-radius:50%;
+  color:#fff; font-size:12.5px; font-weight:700;
+  background:linear-gradient(145deg,#3a7463,#22463b);
+  display:flex; align-items:center; justify-content:center;
+}
+.step .t{display:block; font-weight:700; color:#22463b; font-size:14px}
+.step .d{display:block; color:var(--sub); font-size:12.8px; margin-top:2px}
+
+.chain{display:flex; flex-direction:column; margin:13px 0}
+.node{background:#f7faf8; border:1px solid #dde8e1; border-radius:10px; padding:9px 11px; font-size:13.5px}
+.node .h{display:block; font-weight:700; color:#22463b}
+.node .p{display:block; color:var(--sub); font-size:12.6px; margin-top:3px}
+.arrow{text-align:center; color:#8fb3a4; font-size:14px; line-height:1.1; padding:3px 0}
+.branch{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:8px 0}
+.branch .col{background:#fff; border:1px dashed #cfdcd4; border-radius:11px; padding:9px 10px}
+.branch .col .tag{display:inline-block; font-size:11.5px; font-weight:700; color:#fff; background:var(--primary-2); border-radius:5px; padding:2px 8px; margin-bottom:5px; letter-spacing:.02em}
+.branch .col:last-child .tag{background:#5c7280}
+.branch .col p{margin:4px 0; font-size:12.8px; color:#2c3733}
+
+/* ---------- 对比卡 ---------- */
+.cmp{display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0}
+.cmp .card{border:1px solid #e6e9e4; border-radius:12px; padding:11px 12px; background:#fff}
+.cmp .card .hd{font-weight:700; font-size:13.5px; margin-bottom:5px; display:flex; align-items:center; gap:7px; color:#22463b}
+.cmp .card .hd .dot{width:8px; height:8px; border-radius:50%; background:var(--primary-2); flex:0 0 auto}
+.cmp .card.b .hd{color:#8d4429}
+.cmp .card.b .hd .dot{background:var(--accent)}
+.cmp .card p{margin:4px 0; font-size:12.8px; color:#2c3733}
+.cmp .card p span.k{color:var(--sub); font-size:12px}
+
+/* ---------- 数字卡 ---------- */
+.nums{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:13px 0}
+.nums .n{background:#fff; border:1px solid #e6e9e4; border-radius:11px; padding:10px 10px 9px}
+.nums .n .v{display:block; font-size:14.5px; font-weight:800; color:var(--accent); line-height:1.35; letter-spacing:.01em}
+.nums .n .x{display:block; font-size:12.4px; color:var(--sub); margin-top:3px}
+
+/* ---------- 时间轴 ---------- */
+.tl{margin:15px 0 8px; padding-left:16px; border-left:2px solid #d8e4dd}
+.tl .it{position:relative; padding:0 0 15px 12px}
+.tl .it::before{content:""; position:absolute; left:-23px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--primary-2); box-shadow:0 0 0 3px #edf4f0}
+.tl .it .w{display:block; font-weight:700; color:#22463b; font-size:13.5px}
+.tl .it .z{display:block; color:var(--sub); font-size:12.6px}
+
+/* ---------- 比例条 ---------- */
+.bars{margin:14px 0 4px}
+.bar{margin:9px 0}
+.bar .t{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12.4px; color:#31403a; margin-bottom:4px}
+.bar .t span.n{font-weight:700; color:#22463b}
+.bar .r{height:10px; background:#edf0ec; border-radius:7px; overflow:hidden}
+.bar .r i{display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,#4e8a73,#2b5d4f)}
+.bar .r i.red{background:linear-gradient(90deg,#c2836a,#a8543a)}
+.bar .r i.green{background:linear-gradient(90deg,#7fb09a,#3d7a67)}
+
+/* ---------- 其他 ---------- */
+.kv{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0}
+.kv .b{background:#f2f6f3; border:1px solid #dde7e1; color:#2b5d4f; border-radius:8px; padding:3px 9px; font-size:12.5px}
+.hr{height:1px; background:var(--line); margin:16px 0}
+.foot{color:#7b867f; font-size:11.5px; text-align:center; padding:10px 0 26px; line-height:1.7}
+.top{
+  position:fixed; right:14px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:30;
+  width:42px; height:42px; border-radius:50%; background:rgba(43,93,79,.92); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:16px; box-shadow:0 4px 14px rgba(34,70,59,.32);
+}
+@media (min-width:620px){
+  .cmp{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  table{font-size:13.5px}
+  section.chapter{padding:20px 22px 22px}
+}
+@media print{
+  .topbar,.top{display:none}
+  body{background:#fff}
+  section.chapter{box-shadow:none; border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>公安执法办案知识体系</h1>
+  <p>行政治安 · 刑事办案 · 刑法总则 · 时限速记</p>
+  <nav class="chips">
+    <a href="#ch1">一 流程</a>
+    <a href="#ch2">二 行政</a>
+    <a href="#ch3">三 刑事</a>
+    <a href="#ch4">四 强制措施</a>
+    <a href="#ch5">五 拘留逮捕</a>
+    <a href="#ch6">六 律师</a>
+    <a href="#ch7">七 刑法</a>
+    <a href="#ch8">八 法基</a>
+    <a href="#ch9">九 时限</a>
+    <a href="#ch10">十 易错</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<section class="chapter" id="top">
+  <h2 class="ch"><span class="num">§</span><span class="txt">使用说明</span></h2>
+  <p class="lead">以“行政治安办理 → 刑事办案 → 强制措施 → 律师 → 刑法总则 → 时限 → 易错”为线，办案以现行有效法律、司法解释、部门规章及当地执法规范为准。</p>
+  <div class="note">
+    <span class="lb">阅读约定</span>
+    <p><mark>黄底</mark> = 必背数字或结论；红色加粗 = 高频考点；<b>⚠️</b> 易错；<b>💡</b> 记忆技巧；表格中“——”表示法律无明确时限。</p>
+  </div>
+  <div class="note gray">
+    <span class="lb">核心主线</span>
+    <p>接报先登记、收证给清单、当场出回执 → 现场先处置保护 → 受案后分管辖、分刑事行政 → 取证两人以上、手续与笔录齐全 → 刑事按期立案、行政及时调查 → 依法处理、送达告知、财物处理、立卷归档。</p>
+  </div>
+</section>
+
+<!-- ===== 一、总体流程图 ===== -->
+<section class="chapter" id="ch1">
+  <h2 class="ch"><span class="num">一</span><span class="txt">总体流程图</span></h2>
+  <p class="lead">一条主线走完：接报 → 处置 → 分流 → 取证 → 处理 → 归档。</p>
+
+  <div class="steps">
+    <div class="step"><span class="t">接报案与登记</span><span class="d">110 / 上门 / 电话 / 扭送 / 投案 / 其他机关移送</span></div>
+    <div class="step"><span class="t">“三个当场”</span><span class="d">当场登记 · 当场接收证据并出具清单 · 当场出具回执（同步执法记录）</span></div>
+    <div class="step"><span class="t">是否有现场 / 正在发生</span><span class="d">有则先期处置：救人 → 控险 → 控制嫌疑人 → 保护现场</span></div>
+    <div class="step"><span class="t">受案登记与分类</span><span class="d">先问是否属公安职责，再问是否属本单位管辖，最后分刑事 / 行政</span></div>
+    <div class="step"><span class="t">分流转办</span><span class="d">不属职责：口头或登记后书面告知；不属本单位：<mark>24 小时</mark>内移送并告知报案人（紧急先处置再移送）</span></div>
+    <div class="step"><span class="t">刑事 / 行政双轨</span><span class="d">涉嫌犯罪→立案审查（7 / 30 / 30 日）；行政违法→调查取证（30 + 30×2 日）</span></div>
+    <div class="step"><span class="t">处理、执行与归档</span><span class="d">处罚 / 不予处罚 / 调解 / 移送 → 送达告知 → 涉案财物处理 → 立卷归档</span></div>
+  </div>
+
+  <div class="note tip">
+    <span class="lb">💡 一句话</span>
+    <p>接报三个当场 → 现场先处置 → 受案分类（职责 / 管辖 / 刑行）→ 调查取证（2 人、手续、清单、笔录）→ 行政处理或刑事立案 → 告知送达执行 → 涉案财物与归档。</p>
+  </div>
+</section>
+
+<!-- ===== 二、行政治安案件办理 ===== -->
+<section class="chapter" id="ch2">
+  <h2 class="ch"><span class="num">二</span><span class="txt">行政治安案件办理</span></h2>
+
+  <h3 class="sub"><span class="no">2.1</span>接报案与登记：“三个当场”</h3>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>要求</th><th>关键点</th></tr></thead>
+    <tbody>
+      <tr><td>当场接报案登记</td><td>制作接报案 / 受案登记</td><td>记录报案人、控告人、举报人、扭送人、投案人身份与联系方式；接报时间、方式、地点；案件发生时间、地点、简要经过、伤亡损失、嫌疑人情况；是否在现场、是否需紧急处置；接报民警、处理去向</td></tr>
+      <tr><td>当场接收证据材料</td><td>制作接受证据清单，一式两份，双方签名，妥善保管</td><td><b>不得口头收下不登记</b>；书面材料、物品、电子数据等均需列明</td></tr>
+      <tr><td>当场出具回执</td><td>刑事案件出具受案回执；行政案件出具受理 / 接报案回执</td><td>告知查询案件进展的方式和途径；无法送达的应注明</td></tr>
+      <tr><td>同步执法记录</td><td>接警、现场处置、接收证据、交付回执等宜全程录音录像</td><td>防争议、留痕</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><span class="lb">⚠️ 易错</span><p>回执证明“已接收并登记”，<b>不是立案通知书</b>；<b>受案 ≠ 立案</b>。</p></div>
+
+  <h3 class="sub"><span class="no">2.2</span>现场先期处置清单</h3>
+  <ol>
+    <li>救助伤员、排除危险、控制嫌疑人；</li>
+    <li>设置警戒、保护现场，不随意触碰、移动痕迹物证；</li>
+    <li>询问简要情况，登记在场人员；</li>
+    <li>对需紧急扣押、提取的证据依法固定；</li>
+    <li>需要勘验、检查、搜查的，按规定报批并通知相关人员。</li>
+  </ol>
+  <div class="note tip"><span class="lb">💡 顺序原则</span><p>先救人、控险、保护现场，再勘验、检查、搜查。</p></div>
+
+  <h3 class="sub"><span class="no">2.3</span>受案登记与分类处理</h3>
+  <div class="branch">
+    <div class="col"><span class="tag">不属公安职责</span><p>能当场判断：口头告知向其他主管机关报案 / 投案</p><p>不能当场判断：登记后及时审查并告知</p></div>
+    <div class="col"><span class="tag">属公安职责</span><p>本单位管辖：受案登记，立即调查</p><p>非本单位：<mark>24h</mark> 内移送并告知；紧急先处置</p></div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>情形</th><th>处理方式</th></tr></thead>
+    <tbody>
+      <tr><td>属于本单位管辖</td><td>受案登记，立即调查处理</td></tr>
+      <tr><td>属公安职责但不属本单位管辖</td><td>一般受理后 <mark>24 小时</mark>内移送有管辖权单位并告知报案人；紧急情况先处置再移送</td></tr>
+      <tr><td>不属于公安职责</td><td>能当场判断的，口头告知向其他主管机关报案 / 投案；不能当场判断的，登记后及时审查告知</td></tr>
+      <tr><td>涉嫌犯罪</td><td>按刑事案件受案，审查后决定立案 / 不立案</td></tr>
+      <tr><td>行政违法</td><td>按行政案件受案调查</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.4</span>行政强制措施与调查手段体系（时限·审批）</h3>
+  <p class="lead">“先管人、再管物”：管人看传唤—询问查证—继续盘问—约束；管物看扣押—查封—先行登记保存—抽样取证。这一段是数字高发区。</p>
+
+  <div class="chain">
+    <div class="node"><span class="h">发现违法嫌疑人</span><span class="p">现场发现：可口头传唤（出示工作证件、笔录注明）｜非现场：书面传唤（传唤证、办案部门负责人批准）</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">询问查证</span><span class="p">一般 <mark>≤8 小时</mark>；情况复杂、可能行政拘留 <mark>≤24 小时</mark>；不得连续传唤变相拘禁</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">继续盘问（留置）</span><span class="p">12 小时 → 负责人批准 24 小时 → 县级以上批准 <mark>48 小时</mark>（上限，不必拉满）</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">物：证据保全</span><span class="p">扣押 / 扣留 <mark>30 + 30 日</mark>｜查封 30 + 30 日｜先行登记保存 <mark>7 日</mark>内处理</span></div>
+  </div>
+
+  <div class="tb"><table>
+    <thead><tr><th>措施</th><th>适用情形 / 要点</th><th>时限</th><th>审批</th></tr></thead>
+    <tbody>
+      <tr><td><b>传唤（书面 / 口头）</b></td><td>现场发现的可<b>口头传唤</b>，出示工作证件，笔录注明到案经过；其余用传唤证</td><td>询问查证一般 <mark>≤8h</mark>；可能行政拘留 <mark>≤24h</mark></td><td>书面传唤由<b>办案部门负责人批准</b>；口头当场使用、事后记录</td></tr>
+      <tr><td><b>强制传唤</b></td><td>无正当理由不接受传唤或逃避传唤</td><td>同传唤</td><td>需批准后使用，可依法使用约束性警械</td></tr>
+      <tr><td><b>继续盘问</b></td><td>有违法嫌疑，当场盘问检查后仍不能排除</td><td><mark>12h</mark> → 批准 <mark>24h</mark> → 县级以上批准 <mark>48h</mark></td><td>见 2.17 审批权限表</td></tr>
+      <tr><td><b>约束措施</b></td><td>醉酒、精神病发作等危及安全</td><td>至酒醒或危险消除；<b>不得使用手铐脚镣</b>；不计入询问查证、继续盘问时间</td><td>现场即时采取，全程记录</td></tr>
+      <tr><td><b>扣押 / 扣留</b></td><td>与案件有关的证据物品；<b>不得扣押</b>无关物品、被侵害人及善意第三人合法占有的财产（需鉴定可临时扣，鉴定后立即解除）</td><td><mark>30 日</mark>，复杂经批准 <mark>+30 日</mark>；鉴定期间不计入</td><td>一般办案部门负责人；价值高、影响经营的报县级以上</td></tr>
+      <tr><td><b>查封</b></td><td>专门用于违法的场所、设施、物品；<b>不得重复查封</b></td><td>30 日，可延长 30 日</td><td>重大场所设施由县级以上批准</td></tr>
+      <tr><td><b>先行登记保存</b></td><td>证据可能灭失或以后难以取得</td><td><mark>7 日</mark>内作出处理，逾期自动解除</td><td>办案部门负责人批准</td></tr>
+      <tr><td><b>抽样取证</b></td><td>数量大、不便扣押的物品</td><td>检验结果出来后依法处理（合格返还、不合格转扣押 / 收缴）</td><td>一般无需专门审批，制作笔录 + 清单</td></tr>
+      <tr><td><b>人身检查</b></td><td>查明是否携带违禁品、是否受伤</td><td>当场</td><td>常规检查部门负责人；<b>强制检查</b>报县级以上</td></tr>
+      <tr><td><b>拘留审查</b></td><td>出入境边防检查机关对涉嫌非法出入境人员</td><td><mark>30 日</mark>，复杂经上一级批准延至 <mark>60 日</mark>；身份不明自查清之日起算</td><td>县级以上（出入境边防检查机关）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note warn">
+    <span class="lb">⚠️ 三个高频坑</span>
+    <ol>
+      <li><b>传唤 ≠ 拘传</b>：传唤是行政，拘传是刑事；传唤不得超时限制人身自由。</li>
+      <li><b>不得连续传唤变相拘禁</b>：问不完要重新办手续，不能“接力传唤”凑时间。</li>
+      <li>口头传唤也要<b>笔录注明</b>到案时间与经过，否则程序瑕疵。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub"><span class="no">2.5</span>调查取证人数与手续要点</h3>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>人数 / 手续要点</th></tr></thead>
+    <tbody>
+      <tr><td>总体原则</td><td><b>执法取证一般不少于两名民警</b>；接报案窗口登记可由值班民警办理，但进入取证环节应满足两人以上</td></tr>
+      <tr><td>询问违法嫌疑人</td><td>材料口径：一般不少于 2 名民警；询问证人可 1 名民警（仍须规范制作笔录）</td></tr>
+      <tr><td>勘验、检查、搜查、扣押、询问</td><td>属调查取证行为，原则上不能由一名民警单独完成</td></tr>
+      <tr><td>住所检查、搜查、扣押</td><td>手续齐全，依法报批、通知相关人员、制作笔录 / 清单</td></tr>
+      <tr><td>笔录签名</td><td>被询问人逐页签名捺印，民警签名；拒绝签名的注明</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.6</span>证据材料管理</h3>
+  <div class="tb"><table>
+    <thead><tr><th>证据类型</th><th>主要文书 / 要求</th></tr></thead>
+    <tbody>
+      <tr><td>接收证据</td><td>接受证据清单，写明名称、数量、特征、来源、接收时间</td></tr>
+      <tr><td>调取证据</td><td>调取证据通知书 + 清单</td></tr>
+      <tr><td>扣押 / 登记保存</td><td>扣押决定书、扣押清单 / 登记保存清单，涉案财物专门保管</td></tr>
+      <tr><td>电子数据</td><td>提取笔录、封存、哈希值 / 完整性校验，必要时录像</td></tr>
+      <tr><td>现场证据</td><td>勘验检查笔录、现场图、照片、录像、提取痕迹物证清单</td></tr>
+      <tr><td>言词证据</td><td>询问 / 讯问笔录，被询问人逐页签名捺印，民警签名</td></tr>
+      <tr><td>签名要求</td><td>清单与笔录由持有人、见证人、民警签名；拒绝签名的注明</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.7</span>治安调解</h3>
+  <p>适用前提：民间纠纷引起的殴打他人、故意伤害、侮辱、诽谤、诬告陷害、故意毁坏财物、干扰他人正常生活、侵犯隐私、非法侵入住宅等违反治安管理行为，情节较轻，且有下列情形之一：</p>
+  <div class="tb"><table>
+    <thead><tr><th>序号</th><th>可调解情形</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>亲友、邻里、同事、在校学生之间因琐事发生纠纷引起的</td></tr>
+      <tr><td>2</td><td>行为人的侵害行为系由被侵害人事前的过错行为引起的</td></tr>
+      <tr><td>3</td><td>其他适用调解处理更易化解矛盾的</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="lb">注意</span><p>调解不是“和稀泥”，须自愿、合法；达成协议并履行的可结案；不履行或不宜调解的依法处理。</p></div>
+
+  <h3 class="sub"><span class="no">2.8</span>鉴定</h3>
+  <div class="tb"><table>
+    <thead><tr><th>类型</th><th>情形 / 规则</th></tr></thead>
+    <tbody>
+      <tr><td>启动鉴定</td><td>受伤程度较重可能构成轻伤以上；被害人要求；当事人对鉴定意见有争议等</td></tr>
+      <tr><td>重新鉴定（6 种）</td><td>①程序违法或违反专业技术要求；②机构、鉴定人不具备资质条件；③故意作虚假鉴定或违反回避；④依据明显不足；⑤检材虚假或损坏；⑥其他应当重新鉴定</td></tr>
+      <tr><td>补充鉴定（5 种）</td><td>①内容有明显遗漏；②发现新的有鉴定意义的证物；③对证物有新的鉴定要求；④意见不完整、委托事项无法确定；⑤其他需要补充</td></tr>
+      <tr><td>审批与通知</td><td>重新 / 补充鉴定一般经<b>县级以上</b>公安机关负责人批准；不予重新 / 补充的，<mark>3 日</mark>内书面通知申请人</td></tr>
+      <tr><td>申请期限</td><td>收到鉴定意见复印件起 <mark>3 日</mark>内提出重新鉴定申请</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.9</span>行政案件后续处理与时限</h3>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>询问查证时间</td><td>一般 <mark>≤8 小时</mark>；情况复杂依法可能行政拘留 <mark>≤24 小时</mark></td></tr>
+      <tr><td>办案期限</td><td>自受理之日起 <mark>30 日</mark>；重大复杂经上一级批准 <mark>+30 日</mark>，延长以 2 次为限，<b>最长 90 日</b>；鉴定、听证期间不计入；嫌疑人逃跑期间不计入</td></tr>
+      <tr><td>调查终结后</td><td>依法作出行政处罚、不予处罚、调解处理或移送</td></tr>
+      <tr><td>处罚前告知</td><td>告知事实、理由、依据和陈述申辩权；符合听证条件的告知听证权</td></tr>
+      <tr><td>决定送达执行</td><td>处罚决定书依法送达、执行；调解达成制作调解协议</td></tr>
+      <tr><td>转刑事</td><td>涉嫌犯罪的转刑事案件办理</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.10</span>涉案财物管理和处理</h3>
+  <div class="chain">
+    <div class="node"><span class="h">提取 / 接收涉案财物</span><span class="p"><mark>24 小时内</mark>移交涉案财物管理人员；紧急需鉴定、辨认、检验、检查的，经办案部门负责人批准，可在完成工作后 24 小时内移交</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">按性质分流处理</span><span class="p">证据保全→扣押 / 查封 / 抽样 / 登记保存；违禁品·赌具赌资·吸毒用具→<b>收缴</b>；违法所得→<b>追缴</b>；被侵害人或善意第三人合法占有→<b>登记</b>；处罚种类→<b>没收</b></span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">依法保管 / 鉴定 / 返还 / 移交 / 拍卖 / 没收</span><span class="p">财物清单清楚、专门保管，不得擅自处理</span></div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>措施</th><th>要点</th><th>决定 / 期限</th></tr></thead>
+    <tbody>
+      <tr><td>扣押</td><td>扣押是收缴、追缴的前置条件，可先扣后研究；实施扣押、扣留、查封、抽样、先行登记保存时，<b>应当场制作并交付证据保全决定书</b></td><td>扣押 <mark>30 日</mark>；复杂经负责人批准 <mark>+30 日</mark></td></tr>
+      <tr><td>收缴</td><td>毒品、淫秽物品等违禁品；赌具赌资；吸毒用具；伪造公文证件票证印章；倒卖车船票、演出票、比赛入场券等有价票证；主要用于违法的本人工具及直接用于毒品违法的资金等</td><td>一般县级以上决定；违禁品、管制器具、吸毒用具及价值 <mark>500 元以下</mark>且无异议的，派出所可收缴</td></tr>
+      <tr><td>追缴</td><td>违法所得（如嫖资）</td><td>县级以上决定；应退还被害人的，派出所可追缴</td></tr>
+      <tr><td>登记</td><td>被侵害人或善意第三人合法占有的财产应登记，占有人签名或捺手印，必要时拍照；与案件有关必须鉴定的可依法扣押，结束后立即解除</td><td><b>登记 ≠ 扣押</b></td></tr>
+      <tr><td>没收</td><td>“没收”是《行政处罚法》规定的处罚种类</td><td>依法作出处罚决定</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.11</span>听证</h3>
+  <p>可申请听证的 4 种情形：①吊销许可证；②处 <mark>4000 元</mark>以上罚款的治安处罚；③责令停业整顿；④可能拘留的未成年人（其监护人有权听证）。听证由公安机关法制部门组织实施，不收费。</p>
+  <div class="chain">
+    <div class="node"><span class="h">① 申请</span><span class="p">被告知后 <mark>5 日内</mark>提出</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">② 受理决定</span><span class="p">机关收到申请 <mark>2 日内</mark>作出决定并通知；<b>不通知视为受理</b></span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">③ 通知送达</span><span class="p">听证 <mark>7 日前</mark>送达通知书，告知时间、地点</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">④ 举行</span><span class="p">收到听证申请 <mark>10 日内</mark>举行</span></div>
+  </div>
+
+  <h3 class="sub"><span class="no">2.12</span>结案与终止调查</h3>
+  <div class="branch">
+    <div class="col"><span class="tag">结案（5 种）</span><p>①不予行政处罚；②达成调解、和解并已履行；③作出处罚等决定且已执行；④涉嫌犯罪转刑事；⑤决定后因对象灭失、死亡等客观原因无法或无需执行</p></div>
+    <div class="col"><span class="tag">终止调查（3 种）</span><p>①没有违法事实；②违法行为已过追究时效；③违法嫌疑人死亡（处罚决定前）</p></div>
+  </div>
+
+  <h3 class="sub"><span class="no">2.13</span>处罚种类、从重从轻与不予处罚</h3>
+  <p><b>治安管理处罚种类</b>：警告、罚款、行政拘留、吊销公安机关发放的许可证；对违反治安管理的<b>外国人</b>可附加适用限期出境或驱逐出境。</p>
+  <p><b>《行政处罚法》种类</b>：警告、通报批评；罚款、没收违法所得、没收非法财物；暂扣许可证件、降低资质等级、吊销许可证件；限制生产经营、责令停产停业、责令关闭、限制从业；行政拘留；法律行政法规规定的其他。</p>
+  <div class="tb"><table>
+    <thead><tr><th>情形分类</th><th>具体情形</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td><b>减轻或不予处罚</b></td><td>①情节特别轻微；②主动消除或减轻后果并取得谅解；③出于他人<b>胁迫或诱骗</b>；④主动投案、如实陈述；⑤有<b>立功表现</b></td><td>减轻（低于法定幅度）或不予处罚</td></tr>
+      <tr><td><b>从重处罚</b></td><td>①有较严重后果；②<b>教唆、胁迫、诱骗</b>他人违反治安管理；③对报案人、控告人、举报人、证人<b>打击报复</b>；④<mark>6 个月</mark>内曾受过治安管理处罚</td><td>在法定幅度内从重</td></tr>
+      <tr><td><b>不予处罚（年龄 / 能力）</b></td><td>①不满 14 周岁；②精神病人在不能辨认或不能控制时</td><td>不予处罚（责令监护人严加管教 / 看管治疗）</td></tr>
+      <tr><td><b>可以从轻、减轻或不予</b></td><td>盲人、又聋又哑的人</td><td>可以从轻、减轻或不予处罚</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="lb">📌 法条更新提示</span><p>2026 年施行的新《治安管理处罚法》将“6 个月内曾受治安处罚”改为<b>1 年内</b>；考试以<b>题目指定文本</b>为准——旧版 6 个月、新版 1 年。</p></div>
+
+  <h3 class="sub"><span class="no">2.14</span>处罚决定的执行：罚款、拘留与暂缓执行</h3>
+  <div class="tb"><table>
+    <thead><tr><th>处罚种类</th><th>执行规则</th><th>关键数字</th></tr></thead>
+    <tbody>
+      <tr><td><b>罚款</b></td><td>收到决定书之日起 <mark>15 日</mark>内到指定银行缴纳；逾期每日加处 <mark>3%</mark>，加处总额<b>不超过本金</b>；仍不履行可申请法院强制执行</td><td>15 日 / 3% / 不超本金</td></tr>
+      <tr><td><b>行政拘留</b></td><td>送<b>行政拘留所</b>；期限 <mark>1—15 日</mark>，两种以上违法行为合并执行<b>最长 20 日</b>；决定书当场宣告交付，不能当场宣告的 <mark>2 日</mark>内送达；应及时通知家属</td><td>1—15 / 合并≤20</td></tr>
+      <tr><td><b>吊销许可证</b></td><td>由原发证机关执行，可申请听证</td><td>见 2.11</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>不执行行政拘留的四类人</h4>
+  <div class="tb"><table>
+    <thead><tr><th>序号</th><th>情形</th><th>例外（仍可执行）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>已满 14 周岁不满 16 周岁</td><td>一年内二次以上违反治安管理，或情节严重、影响恶劣</td></tr>
+      <tr><td>2</td><td>已满 16 周岁不满 18 周岁，<b>初次</b>违反治安管理</td><td>情节严重、影响恶劣</td></tr>
+      <tr><td>3</td><td><mark>70 周岁以上</mark></td><td>一年内二次以上违反治安管理</td></tr>
+      <tr><td>4</td><td>怀孕或哺乳自己不满一周岁婴儿的妇女</td><td>一般不再执行（新法以文本为准）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>暂缓执行行政拘留</h4>
+  <div class="chain">
+    <div class="node"><span class="h">① 前提</span><span class="p">被处罚人对拘留决定<b>申请行政复议或提起行政诉讼</b></span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">② 条件</span><span class="p">提出<b>担保人</b>或按 <mark>每日 200 元</mark>交纳保证金；公安认为不致发生社会危险</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">③ 担保人四条件</span><span class="p">与本案无牵连 · 享有政治权利且人身自由未受限 · 当地有常住户口和固定住所 · 有能力履行担保义务</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">④ 后果</span><span class="p">暂缓期间逃避执行、擅自离开居住地→<b>没收保证金并恢复执行</b>；复议 / 诉讼撤销原决定→<b>退还保证金</b></span></div>
+  </div>
+
+  <h3 class="sub"><span class="no">2.15</span>治安管理处罚与未成年人</h3>
+  <div class="tb"><table>
+    <thead><tr><th>年龄 / 情形</th><th>处理规则</th></tr></thead>
+    <tbody>
+      <tr><td>已满 14 周岁不满 18 周岁</td><td>违反治安管理的，<b>应当</b>从轻或者减轻处罚</td></tr>
+      <tr><td>不满 14 周岁</td><td>不予处罚，责令监护人严加管教</td></tr>
+      <tr><td>不执行行政拘留（4 类）</td><td>①14—16 周岁；②16—18 周岁初次违反；③70 周岁以上；④怀孕或哺乳不满一周岁婴儿</td></tr>
+      <tr><td>不执行的例外</td><td>第 1、2、3 项情节严重、影响恶劣，或第 1、3 项一年内二次以上违反的，不受不执行限制</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="lb">📌 2026 年《治安管理处罚法》修订要点（以文本为准）</span>
+    <ol>
+      <li>新增正当防卫、紧急避险条款；</li>
+      <li>从重情形由“6 个月内”改为“<b>1 年内</b>”受过治安处罚；</li>
+      <li>未成年人拘留执行规则重大修改：14—16 周岁一年内两次以上或情节严重、影响恶劣可执行；16—18 周岁初次但情节严重、影响恶劣也可执行；</li>
+      <li>不予处罚 / 不执行拘留的未成年人衔接《预防未成年人犯罪法》开展矫治教育；</li>
+      <li>新增“禁止接触告诫 / 禁制令”配套处罚；</li>
+      <li>新增治安违法记录封存制度，避免“一次违法终身受限”。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub"><span class="no">2.16</span>简易程序与快速办理</h3>
+  <div class="tb"><table>
+    <thead><tr><th>对比项</th><th>简易程序</th><th>快速办理</th></tr></thead>
+    <tbody>
+      <tr><td>适用前提</td><td>违法事实确凿、额度很小，可当场作出处罚决定书，<b>不需嫌疑人同意</b></td><td>不满足简易条件，事实清楚 + 自愿认错认罚 + 无异议，<b>必须征得同意并书面告知</b></td></tr>
+      <tr><td>民警人数</td><td>可以 <mark>1 名</mark>民警作出处罚</td><td>办案<b>不得少于 2 名</b>民警</td></tr>
+      <tr><td>处罚幅度</td><td>治安 / 道交：200 元以下罚款或警告；出入境：500 元以下；其他个人 50 元、单位 1000 元以下；<b>黄赌毒不能当场处罚</b></td><td>可高于简易额度；<b>不能</b>适用 10 日以上拘留、不能听证；盲聋哑、未成年、疑似精神病不适用</td></tr>
+      <tr><td>作出时间</td><td>当场作出</td><td>到案后 <mark>48 小时</mark>内办结</td></tr>
+      <tr><td>取证流程</td><td>当场取证、当场告知、当场下决定书</td><td>关键证据到位 + 认罪，可简化、省略部分取证，用简式笔录</td></tr>
+      <tr><td>审批</td><td>当场作出，之后备案</td><td>法制员 / 部门负责人审核后报负责人审批，<b>不走完整法制审核</b></td></tr>
+      <tr><td>告知</td><td>口头告知事实、理由、权利</td><td>书面告知规则并征得同意；处罚内容可口头告知</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note tip"><span class="lb">💡 快在哪</span><p>证少取、字少写、审批短、告知可口头，到案 48 小时内出结果。</p></div>
+
+  <h3 class="sub"><span class="no">2.16.1</span>普通程序与快速办理程序对比</h3>
+  <p class="lead">依据《公安机关办理行政案件程序规定》第六章第二节“快速办理”（第 40—48 条）。注意“普通 / 简易 / 快办”三者常被混考。</p>
+  <div class="tb"><table>
+    <thead><tr><th>维度</th><th>普通（一般）程序</th><th>快速办理程序</th></tr></thead>
+    <tbody>
+      <tr><td>适用前提</td><td>无认错认罚要求，常规办理方式</td><td>不适用简易程序，但<b>事实清楚</b> + <b>自愿认错认罚</b> + 对事实和法律适用<b>无异议</b>（第 40 条）</td></tr>
+      <tr><td>启动要件</td><td>受案后直接调查处理</td><td>必须<b>书面告知</b>并<b>征得同意、签名确认</b>，缺一不可（第 42 条）</td></tr>
+      <tr><td>调查取证</td><td><b>全面取证</b>，证据、笔录齐全，不得省略</td><td>自书材料或笔录中承认违法 + 关键证据（视音频、电子数据、检查笔录等）相互印证，<b>可以不再开展其他调查取证</b>（第 43 条）</td></tr>
+      <tr><td>笔录形式</td><td>标准格式询问笔录</td><td>可用<b>简明扼要格式</b>；自书材料可给样式；<b>执法记录仪录音录像可替代书面笔录</b>（第 45 条）</td></tr>
+      <tr><td>处罚前告知</td><td>依法书面告知事实、理由、依据、申辩权；符合条件告知听证权</td><td><b>可以口头告知</b>，民警在案卷注明并由被告知人签名（第 46 条第 2 款）</td></tr>
+      <tr><td>审核审批</td><td>承办民警→部门负责人审核→（法定情形）法制审核→负责人审批；重大复杂集体讨论</td><td><b>专兼职法制员或部门负责人审核</b>→直接报负责人审批（第 44 条），不走完整法制审核链</td></tr>
+      <tr><td>办案时限</td><td>受案起 <mark>30 日</mark>；重大复杂经上一级批准 <mark>+30 日</mark>，延长 2 次为限，<b>最长 90 日</b></td><td>到案后 <mark>48 小时</mark>内作出决定，<b>不得延长</b>（第 47 条）</td></tr>
+      <tr><td>处罚裁量</td><td>依法正常裁量</td><td>可根据认错悔改、纠正违法、赔偿损失、谅解等，<b>从轻、减轻或不予处罚</b>（第 46 条第 1 款）</td></tr>
+      <tr><td>民警人数</td><td>询问、辨认、检查、勘验、行政强制措施：<b>不得少于二人</b></td><td>同上，取证环节<b>不得少于二人</b>（第 52 条）；仅接报案、登记、接证、信息采集、调解、送达可由 <b>1 警 + 辅警</b>，须全程录音录像</td></tr>
+      <tr><td>程序转换</td><td>——</td><td>发现不宜快办的<b>转为一般案件</b>；快办阶段依法收集的证据<b>仍可作定案根据</b>（第 48 条）</td></tr>
+      <tr><td>不适用情形</td><td>无排除条款，兜底程序</td><td>①盲、聋、哑、未成年人或疑似精神病人；②应适用听证；③可能作出<b>十日以上</b>拘留；④其他不宜（第 41 条）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="nums">
+    <div class="n"><span class="v">48 小时</span><span class="x">快办：到案后出决定，不得延长</span></div>
+    <div class="n"><span class="v">90 日</span><span class="x">普通：30 + 30×2 最长办案期</span></div>
+    <div class="n"><span class="v">2 名</span><span class="x">取证民警下限，快办同样适用</span></div>
+  </div>
+
+  <div class="note tip">
+    <span class="lb">💡 速记口诀</span>
+    <p><b>普通</b>：全取证、全笔录、书面告知、走法制、最长 90 天。<br><b>快办</b>：证可停、字可简、口头告、审核短、48 小时、可从宽。</p>
+  </div>
+  <div class="note warn">
+    <span class="lb">⚠️ 六个易错坑</span>
+    <ol>
+      <li>两个“同意”别混：启动快办必须<b>书面</b>告知 + 签名同意；处罚前告知才<b>可以口头</b>。</li>
+      <li>48 小时起算点是“<b>到案后</b>”，不是“受案后”，且不得延长。</li>
+      <li>快办不是“一人办案”：取证仍须 2 名以上民警。</li>
+      <li>快办是可“不再开展其他取证”，前提是关键证据能相互印证，不是“不取证”。</li>
+      <li>10 日以上拘留、应听证、未成年人一律不得快办；已快办发现不宜→转一般程序，证据仍有效。</li>
+      <li>快办省的是<b>法制部门审核</b>，不是省掉负责人审批。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub"><span class="no">2.17</span>审批权限表</h3>
+  <div class="tb"><table>
+    <thead><tr><th>审批层级</th><th>事项</th></tr></thead>
+    <tbody>
+      <tr><td>办案部门 / 派出所负责人</td><td>①刑事传唤（传唤证）；②行政书面传唤、强制传唤；③普通扣押（价值不高、不影响经营）；④人身检查（常规）；⑤继续盘问 12 小时（初始）；⑥提取采集生物样本；⑦治安：警告、500 元以下罚款</td></tr>
+      <tr><td>县级以上公安机关负责人</td><td>①回避（普通民警、鉴定人、翻译）；②拘传、刑事拘留、延长拘留期限；③搜查、查封、冻结、大额扣押、强制人身检查；④取保候审、监视居住；⑤刑事立案、撤销案件；⑥行政拘留、治安延长办案期限；⑦超 500 元罚款、吊销证照等</td></tr>
+      <tr><td>特殊单独</td><td>①技术侦查：设区的市一级公安负责人签字，对外为市局；②逮捕：检察院批准，公安提请、执行；③公安局长回避：同级检察院检委会决定；④现场管制：县级以上公安经上级公安和同级政府批准，对严重危害社会治安秩序的突发事件可实行现场管制</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">2.18</span>救济渠道（复议·诉讼·赔偿）</h3>
+  <div class="tb"><table>
+    <thead><tr><th>救济方式</th><th>向谁提出</th><th>关键期限</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>行政复议</b></td><td>作出决定的公安机关的<b>本级人民政府</b>（2024 年新《行政复议法》后复议职能集中到政府）</td><td>申请 <mark>60 日</mark>；受理后一般 <mark>60 日</mark>决定，可延 30 日</td><td>治安处罚<b>不是复议前置</b>，复议与诉讼<b>二选一</b></td></tr>
+      <tr><td><b>行政诉讼</b></td><td>有管辖权的人民法院</td><td>直接起诉 <mark>6 个月</mark>；经复议的收到决定书 <mark>15 日</mark>内起诉</td><td>复议机关逾期不决定，可在复议期满起 15 日内起诉</td></tr>
+      <tr><td><b>暂缓执行拘留</b></td><td>原决定的公安机关</td><td>收到申请 <mark>24 小时</mark>内审查决定</td><td>担保人或每日 200 元保证金</td></tr>
+      <tr><td><b>国家赔偿</b></td><td>赔偿义务机关（公安）</td><td>知道侵权之日起 <mark>2 年</mark></td><td>违法拘留、罚款、扣押等造成损害</td></tr>
+      <tr><td><b>控告检举</b></td><td>督察、纪检监察、12389 举报平台</td><td>随时</td><td>针对执法违法、不作为、乱作为</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note tip"><span class="lb">💡 一句话记</span><p>不服看两条路：<b>60 日复议（找政府）、6 个月诉讼（找法院）</b>，二者择一，不是先后关系。</p></div>
+
+  <h3 class="sub"><span class="no">2.19</span>行政案件时限速查</h3>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>起算点</th><th>时限 / 规则</th></tr></thead>
+    <tbody>
+      <tr><td>整体办案期限</td><td>受理 / 立案之日</td><td>基础 <mark>30 日</mark>；重大复杂经上一级批准 +30 日；延长 2 次为限，<b>最长 90 日</b>；鉴定、听证、嫌疑人逃跑期间不计入</td></tr>
+      <tr><td>传唤询问查证</td><td>到案</td><td>一般 <mark>≤8h</mark>；可能拘留 <mark>≤24h</mark></td></tr>
+      <tr><td>快速办理</td><td>违法嫌疑人到案之时</td><td><mark>48 小时</mark>内出决定，不得延长</td></tr>
+      <tr><td>继续盘问</td><td>到案</td><td>12h → 24h（负责人批准）→ 48h（县级以上批准），24/48 是上限不是必拉满</td></tr>
+      <tr><td>重新鉴定申请</td><td>收到鉴定复印件</td><td><mark>3 日</mark>内提出</td></tr>
+      <tr><td>追诉时效</td><td>违法行为发生日；连续 / 持续自终止日</td><td>治安违法 <mark>6 个月</mark>；其他行政违法 <mark>2 年</mark></td></tr>
+      <tr><td>行政拘留执行</td><td>入拘留所</td><td>一般 <mark>1—15 日</mark>；合并最长 <mark>20 日</mark></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<!-- ===== 三、刑事办案流程 ===== -->
+<section class="chapter" id="ch3">
+  <h2 class="ch"><span class="num">三</span><span class="txt">刑事办案流程与时限</span></h2>
+
+  <h3 class="sub"><span class="no">3.1</span>刑事立案管辖与公安内部分工</h3>
+  <div class="tb"><table>
+    <thead><tr><th>管辖类型</th><th>规则</th><th>记忆点</th></tr></thead>
+    <tbody>
+      <tr><td><b>职能管辖</b></td><td>①公安：绝大多数刑事案件<b>侦查</b>；②检察院：司法工作人员利用职权侵犯公民权利、损害司法公正的犯罪（非法拘禁、刑讯逼供、非法搜查等）及国家机关工作人员重大职务犯罪；③法院：<b>自诉案件</b>；④<b>监委</b>：贪污贿赂、滥用职权、玩忽职守、徇私舞弊等（<b>调查权</b>，不是侦查权）</td><td>公安=侦查主力；检察院=少数自侦 + 法律监督；法院=审判 + 自诉；监委=职务犯罪调查</td></tr>
+      <tr><td><b>地域管辖</b></td><td>以<b>犯罪地</b>为主，居住地为辅</td><td>行为地、结果地均可</td></tr>
+      <tr><td><b>级别管辖</b></td><td>县级公安立案侦查为原则；重大、跨区域由上级办理或指定下级</td><td>上级可指定、可提办</td></tr>
+      <tr><td><b>指定管辖</b></td><td>管辖不明或有争议，由<b>共同的上级公安</b>指定</td><td>报请共同上级</td></tr>
+      <tr><td><b>并案侦查</b></td><td>一人犯数罪、共同犯罪、共同嫌疑人其他犯罪等可并案</td><td>主要犯罪地公安为主</td></tr>
+      <tr><td><b>专门机关</b></td><td>铁路、民航、海关（走私）、军队保卫部门在系统内行使侦查权</td><td>各自系统内</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>公安内部分工</b>：刑侦（一般刑事案件）、经侦（金融、涉税、合同诈骗等）、治安（黄赌毒、妨害社会管理）、禁毒、网安、交管（交通肇事、危险驾驶）、出入境、森林等。</p>
+  <div class="note"><span class="lb">📌 立案审批</span><p>立案、不立案、撤销案件均由<b>县级以上</b>公安机关负责人批准；重大疑难复杂可延长审查期限（见 3.2）。</p></div>
+
+  <h3 class="sub"><span class="no">3.2</span>刑事受案后的立案审查</h3>
+  <div class="chain">
+    <div class="node"><span class="h">刑事受案</span><span class="p">审查“有犯罪事实需要追究刑事责任 + 属自己管辖”</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">立案（县级以上负责人批准）</span><span class="p">→ 侦查 / 强制措施 / 移送审查起诉</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">不予立案（经批准）</span><span class="p">有控告人的制作不予立案通知书，一般 <mark>3 日</mark>内送达</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">控告人不服的救济</span><span class="p">申请复议 / 复核，或向检察院申请立案监督</span></div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>审查期限</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>一般</td><td><mark>7 日</mark>内决定是否立案</td></tr>
+      <tr><td>重大、疑难、复杂</td><td>经县级以上负责人批准延长至 <mark>30 日</mark></td></tr>
+      <tr><td>特别重大</td><td>经上一级公安批准再延长 <mark>30 日</mark></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">3.3</span>撤销案件情形</h3>
+  <ol>
+    <li>没有犯罪事实的；</li>
+    <li>情节显著轻微、危害不大，不认为是犯罪的（条件须全部满足）；</li>
+    <li>犯罪已过追诉时效期限的；</li>
+    <li>经特赦令免除刑罚的；</li>
+    <li>犯罪嫌疑人死亡的；</li>
+    <li>其他依法不追究刑事责任的。</li>
+  </ol>
+
+  <h3 class="sub"><span class="no">3.4</span>侦查措施清单（要点·审批·时限）</h3>
+  <div class="tb"><table>
+    <thead><tr><th>侦查措施</th><th>关键要点</th><th>审批 / 手续</th><th>时限与坑</th></tr></thead>
+    <tbody>
+      <tr><td><b>讯问嫌疑人</b></td><td>侦查人员<b>不得少于 2 人</b>；个别讯问；如实供述从宽</td><td>传唤 / 拘传须出示文书</td><td>传唤、拘传持续 <b>≤12 小时</b>；重大复杂需拘留逮捕 <b>≤24 小时</b>；<b>不得连续传唤变相拘禁</b>；可能判无期、死刑的<b>应当</b>录音录像</td></tr>
+      <tr><td><b>询问证人、被害人</b></td><td>个别进行，不得同时询问多人；可现场、单位、住处或其提出地点</td><td>通知到公安提供证言</td><td>无硬性时限，但不得变相限制人身自由</td></tr>
+      <tr><td><b>勘验、检查</b></td><td>持证明文件；必要时强制检查；检查妇女身体由<b>女性工作人员</b>进行</td><td>侦查人员 2 人以上</td><td>解剖尸体须通知家属并记录</td></tr>
+      <tr><td><b>搜查</b></td><td>出示搜查证，<b>2 人以上</b>；被搜查人、家属、邻居或见证人签名</td><td>县级以上负责人签发搜查证</td><td>紧急情形（执行拘留逮捕、可能藏匿证据凶器、可能逃匿等）可<b>无证搜查</b>，事后补办</td></tr>
+      <tr><td><b>扣押</b></td><td>与案件有关的物品、文件；制作扣押清单，持有人、见证人、侦查人员签名</td><td>一般随案办理；大额、经营场所报县级以上</td><td>与案件无关的 <mark>3 日</mark>内退还</td></tr>
+      <tr><td><b>查封、冻结</b></td><td>冻结存款、汇款、证券账户等</td><td>县级以上负责人批准</td><td>冻结一般 <mark>6 个月</mark>，可依法续冻；不得重复冻结</td></tr>
+      <tr><td><b>辨认</b></td><td>辨认人个别进行；混杂辨认</td><td>2 名以上侦查人员主持，制作笔录</td><td>辨认人 <mark>≥5 人</mark>、照片 <mark>≥10 张</mark>、物品 <mark>≥5 件</mark>；不得暗示</td></tr>
+      <tr><td><b>技术侦查</b></td><td>仅限危害国家安全、恐怖活动、黑社会性质组织、重大毒品等案件</td><td><b>设区的市一级以上</b>负责人批准</td><td>决定 <mark>3 个月</mark>有效，可延长，<b>每次不超过 3 个月</b></td></tr>
+      <tr><td><b>通缉</b></td><td>应当逮捕而在逃的嫌疑人</td><td>县级以上在本辖区可直接发布；跨辖区报有权上级；A 级由公安部发布</td><td>——</td></tr>
+      <tr><td><b>鉴定</b></td><td>精神病鉴定由<b>省级人民政府指定医院</b>进行</td><td>委托有资质机构</td><td><b>精神病鉴定时间不计入办案期限</b></td></tr>
+      <tr><td><b>侦查实验</b></td><td>必要时进行，禁止造成危险、侮辱人格</td><td>县级以上负责人批准</td><td>需制作笔录、录像</td></tr>
+      <tr><td><b>补充侦查</b></td><td>审查起诉阶段退回公安补充侦查</td><td>检察院决定，公安执行</td><td>每次 <mark>1 个月</mark>，<b>最多 2 次</b>；两次后仍证据不足应作不起诉</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn">
+    <span class="lb">⚠️ 五个高频考点</span>
+    <ol>
+      <li><b>人数</b>：讯问、搜查等核心侦查行为不得少于 2 人。</li>
+      <li><b>“3 日”退还</b>：扣押物品查明与案件无关，3 日内退还。</li>
+      <li><b>辨认数字</b>：5 人 / 10 张照片 / 5 件物品。</li>
+      <li><b>技术侦查</b>：只有“国、恐、黑、毒”等重罪可批，3 个月 + 每次 3 个月。</li>
+      <li><b>精神病鉴定</b>时间不计入办案期限——最容易设的陷阱项。</li>
+    </ol>
+  </div>
+
+  <h3 class="sub"><span class="no">3.5</span>拘留、通知与讯问</h3>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>送看守所</td><td>拘留后应立即送看守所羁押，<b>至迟不超过 <mark>24 小时</mark></b></td></tr>
+      <tr><td>通知家属</td><td>除无法通知或涉嫌危害国家安全、恐怖活动犯罪通知可能有碍侦查外，<mark>24 小时</mark>内制作拘留通知书，写明原因和羁押处所</td></tr>
+      <tr><td>24 小时内讯问</td><td>对被拘留人应在 <mark>24 小时</mark>内讯问；不应当拘留的，经县级以上负责人批准制作释放通知书</td></tr>
+      <tr><td>讯问录音录像</td><td>可以录音录像；可能判处<b>无期徒刑</b>的<b>应当</b>录音录像</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">3.6</span>询问证人、被害人</h3>
+  <p>可以在现场进行，也可以到证人、被害人所在单位、住处或其提出的地点进行；必要时可通知其到公安机关提供证言。</p>
+
+  <h3 class="sub"><span class="no">3.7</span>刑事办案时间表</h3>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>起算点</th><th>时限 / 规则</th></tr></thead>
+    <tbody>
+      <tr><td>拘传</td><td>到案</td><td>一般 12 小时；重大复杂要拘留逮捕，经办案部门负责人批准最长 <mark>24 小时</mark>；不能连续拘传变相关押</td></tr>
+      <tr><td>刑事拘留“黄金 37 天”</td><td>拘留之日 / 送看守所</td><td>一般 3 日内提请批捕；特殊情况延长 1—4 日（共 7 日）；流窜、多次、结伙可延长至 <mark>30 日</mark>；检察院审查批捕 <mark>7 天</mark>；上限 30+7；不批捕必须立即释放或取保</td></tr>
+      <tr><td>逮捕后侦查羁押</td><td>逮捕后</td><td>基础 <mark>2 个月</mark>；案情复杂经上一级检察院批准 +1 个月（3 个月）；四类案件经省检批准再 +2 个月（5 个月）；可能判 10 年以上、5 个月查不完经省检批准再 +2 个月（<b>最长 7 个月</b>）</td></tr>
+      <tr><td>重新计算</td><td>发现另有重要罪行之日</td><td>自发现之日起重新计算；不讲真实姓名住址、身份不明的，查清身份后起算，但不停止侦查取证</td></tr>
+      <tr><td>取保候审</td><td>作出决定之日</td><td>最长 <mark>12 个月</mark>；侦查不停止</td></tr>
+      <tr><td>监视居住</td><td>作出决定之日</td><td>最长 <mark>6 个月</mark>；侦查不停止</td></tr>
+      <tr><td>刑事追诉时效</td><td>犯罪成立之日；连续犯终了之日</td><td><mark>5 / 10 / 15 / 20 年</mark>；对应法定最高刑：不满 5 年→5 年；5—10 年→10 年；10 年以上→15 年；无期死刑→20 年（20 年后须最高检核准）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tl">
+    <div class="it"><span class="w">受案 → 立案</span><span class="z">立案审查 7 日 / 30 日 / 再 +30 日</span></div>
+    <div class="it"><span class="w">强制措施</span><span class="z">拘传 12h / 24h；取保 12 个月；监居 6 个月</span></div>
+    <div class="it"><span class="w">拘留 → 批捕</span><span class="z">3+7 / 7+7 / 30+7（黄金 37 天）</span></div>
+    <div class="it"><span class="w">侦查羁押</span><span class="z">2 + 1 + 2 + 2 = 最长 7 个月</span></div>
+    <div class="it"><span class="w">审查起诉</span><span class="z">1 个月 + 15 日；退回补侦 1 个月 × 2</span></div>
+  </div>
+
+  <h3 class="sub"><span class="no">3.8</span>《刑事诉讼法》特别规则</h3>
+  <ol>
+    <li>侦查期间发现另有重要罪行的，自发现之日起重新计算侦查羁押期限。</li>
+    <li>不讲真实姓名、住址、身份不明的，应调查身份，羁押期限自身份查明之日起算，<b>但不得停止侦查取证</b>。</li>
+    <li>犯罪事实清楚、证据充分确实，无法查明身份的，可按其<b>自报姓名</b>起诉、审判。</li>
+  </ol>
+
+  <h3 class="sub"><span class="no">3.9</span>审查起诉、不起诉与检察监督</h3>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>审查起诉期限</td><td>一般 <mark>1 个月</mark>；重大复杂可延长 <mark>15 日</mark>；改变管辖、退回补侦后重新计算</td></tr>
+      <tr><td>退回补充侦查</td><td>每次 <mark>1 个月</mark>，<b>最多 2 次</b>；两次后仍证据不足，应当作证据不足不起诉</td></tr>
+      <tr><td>法定不起诉（应当）</td><td>①没有犯罪事实；②情节显著轻微危害不大不认为是犯罪；③已过追诉时效；④经特赦免除刑罚；⑤嫌疑人死亡；⑥其他依法不追究</td></tr>
+      <tr><td>酌定不起诉（可以）</td><td>犯罪情节轻微，依法不需要判处刑罚或免除刑罚</td></tr>
+      <tr><td>证据不足不起诉</td><td>经过补充侦查仍证据不足，<b>应当</b>不起诉</td></tr>
+      <tr><td>被害人救济</td><td>收到决定书 <mark>7 日</mark>内向上一级检察院申诉；也可直接向法院起诉</td></tr>
+      <tr><td>被不起诉人申诉</td><td>收到决定书 <mark>7 日</mark>内向检察院申诉</td></tr>
+      <tr><td>公安机关异议</td><td>认为有错误可要求<b>复议</b>；不服可提请<b>复核</b></td></tr>
+      <tr><td>检察监督手段</td><td>立案监督（要求说明不立案理由）、侦查活动违法纠正、<b>羁押必要性审查</b>、抗诉</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">3.10</span>认罪认罚从宽、刑事和解、简易与速裁</h3>
+  <div class="tb"><table>
+    <thead><tr><th>制度</th><th>适用条件</th><th>后果 / 期限</th></tr></thead>
+    <tbody>
+      <tr><td><b>认罪认罚从宽</b></td><td>自愿如实供述，承认指控事实，愿意接受处罚</td><td>依法从宽；检察院<b>一般应当</b>提出量刑建议，法院一般应当采纳（例外：不构成犯罪、违背意愿、罪名不当、量刑明显不当等）；签署<b>具结书</b>须辩护人或值班律师在场</td></tr>
+      <tr><td><b>刑事和解</b></td><td>民间纠纷引起，涉嫌刑法分则第四、五章犯罪，可能判 <mark>3 年以下</mark>；除渎职外可能判 <mark>7 年以下</mark>的过失犯罪</td><td>达成和解可<b>从宽</b>；<b>不适用</b>：渎职犯罪、累犯、五年内曾故意犯罪</td></tr>
+      <tr><td><b>简易程序</b></td><td>基层法院管辖，事实清楚、证据充分，被告人认罪且无异议</td><td><mark>20 日</mark>内审结；可能判 3 年以上的可延长至 <mark>1 个月</mark></td></tr>
+      <tr><td><b>速裁程序</b></td><td>基层法院管辖，可能判 <mark>3 年以下</mark>，认罪认罚并同意</td><td>一般 <mark>10 日</mark>内审结；可能判 1 年以上的可延长至 <mark>15 日</mark></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">3.11</span>证据规则与非法证据排除</h3>
+  <p><b>法定证据 8 类</b>：物证；书证；证人证言；被害人陈述；嫌疑人、被告人供述和辩解；鉴定意见；勘验、检查、辨认、侦查实验等笔录；视听资料、电子数据。</p>
+  <div class="kv"><span class="b">物证</span><span class="b">书证</span><span class="b">证人证言</span><span class="b">被害人陈述</span><span class="b">供述与辩解</span><span class="b">鉴定意见</span><span class="b">各类笔录</span><span class="b">视听资料·电子数据</span></div>
+  <h4>“证据确实、充分”三要件</h4>
+  <ol>
+    <li>定罪量刑的事实都有证据证明；</li>
+    <li>据以定案的证据均经法定程序查证属实；</li>
+    <li>综合全案证据，对所认定事实<b>已排除合理怀疑</b>。</li>
+  </ol>
+  <div class="tb"><table>
+    <thead><tr><th>类型</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td><b>绝对排除</b></td><td>刑讯逼供等非法方法获取的<b>口供</b>；以暴力、威胁等非法方法获取的<b>证人证言、被害人陈述</b></td></tr>
+      <tr><td><b>相对排除（可补正）</b></td><td>物证、书证收集程序违法，严重影响司法公正，且<b>不能补正或作出合理解释</b>的，应当排除</td></tr>
+      <tr><td><b>不能定罪</b></td><td>只有被告人供述、没有其他证据的，<b>不能认定有罪</b>（孤证不能定案）；没有供述但证据确实充分的，可以定罪</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><span class="lb">❗ 一句话</span><p>不得强迫任何人证实自己有罪；<b>口供“毒树之果”不因补正而复活，物证书证才看能否补正</b>。</p></div>
+  <div class="note"><span class="lb">📌 讯问录音录像</span><p>可能判处<b>无期徒刑、死刑</b>的案件，应当对讯问过程录音录像；录音录像应与笔录一致，不一致的以录音录像为准。</p></div>
+
+  <h3 class="sub"><span class="no">3.12</span>回避制度</h3>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><b>适用对象</b></td><td>审判人员、检察人员、侦查人员，以及书记员、翻译人员、鉴定人、勘验人</td></tr>
+      <tr><td><b>应当回避</b></td><td>①是本案当事人或当事人<b>近亲属</b>；②本人或近亲属与本案有<b>利害关系</b>；③担任过本案的证人、鉴定人、辩护人、诉讼代理人；④与当事人有其他关系可能影响公正处理；⑤接受当事人及其委托人请客送礼、违规会见</td></tr>
+      <tr><td><b>决定权限</b></td><td>侦查人员→<b>公安机关负责人</b>决定；公安机关负责人→<b>同级检察院检委会</b>决定；检察人员→检察长决定，检察长→检委会决定；审判人员→院长决定，院长→审委会决定</td></tr>
+      <tr><td><b>关键规则</b></td><td>被决定回避的人员，在决定作出前<b>不停止</b>侦查 / 诉讼活动（侦查不中断）</td></tr>
+      <tr><td><b>救济</b></td><td>对驳回回避申请的决定，可以<b>申请复议一次</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">3.13</span>未成年人刑事案件特别程序</h3>
+  <div class="tb"><table>
+    <thead><tr><th>制度</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>讯问 / 询问时到场</b></td><td><b>应当通知</b>法定代理人到场；无法到场的通知其他成年亲属或学校、单位、居住地基层组织、未保组织代表（“合适成年人”）；讯问女性未成年人应由女性工作人员进行</td></tr>
+      <tr><td><b>指定辩护</b></td><td>没有委托辩护人的，<b>应当</b>通知法律援助机构指派律师</td></tr>
+      <tr><td><b>不公开审理</b></td><td>审判时<b>不满 18 周岁</b>一律不公开；经被告人及法定代理人同意，学校和未保组织可派代表到场</td></tr>
+      <tr><td><b>附条件不起诉</b></td><td>涉嫌刑法分则第 4—6 章犯罪，可能判 <mark>1 年以下</mark>，有悔罪表现 → 考验期 <mark>6 个月至 1 年</mark></td></tr>
+      <tr><td><b>犯罪记录封存</b></td><td>犯罪时不满 18 周岁、被判处 <mark>5 年有期徒刑以下</mark>的，<b>应当</b>封存</td></tr>
+      <tr><td><b>分管分押</b></td><td>未成年人与成年人分别关押、分别管理</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><span class="lb">⚠️ 易混</span><p>未成年人讯问是“<b>应当</b>”通知法定代理人到场（不是“可以”）；犯罪记录封存线是“<b>5 年以下</b>”，不是 3 年以下。</p></div>
+</section>
+<!-- ===== 四、刑事强制措施 ===== -->
+<section class="chapter" id="ch4">
+  <h2 class="ch"><span class="num">四</span><span class="txt">刑事强制措施</span></h2>
+
+  <h3 class="sub"><span class="no">4.1</span>五种强制措施对比总表</h3>
+  <div class="tb"><table>
+    <thead><tr><th>措施</th><th>是否羁押</th><th>决定机关</th><th>执行机关</th><th>期限上限</th><th>折抵刑期</th></tr></thead>
+    <tbody>
+      <tr><td><b>拘传</b></td><td>否</td><td>公检法</td><td>公安 / 检法</td><td><mark>12 小时</mark>；重大复杂需拘留逮捕 <mark>24 小时</mark></td><td>不折抵</td></tr>
+      <tr><td><b>取保候审</b></td><td>否</td><td>公检法</td><td><b>公安</b></td><td><mark>12 个月</mark></td><td>不折抵</td></tr>
+      <tr><td><b>监视居住</b></td><td>否（限制人身自由）</td><td>公检法</td><td><b>公安</b>（派出所执行）</td><td><mark>6 个月</mark></td><td><b>仅指定居所监居</b>折抵：管制 1 日抵 1 日；拘役、有期徒刑 2 日抵 1 日</td></tr>
+      <tr><td><b>拘留</b></td><td>是</td><td><b>公安</b>（检察院自侦由检察院决定）</td><td>公安</td><td><mark>3+7 / 7+7 / 30+7</mark></td><td>1 日抵 1 日</td></tr>
+      <tr><td><b>逮捕</b></td><td>是（最重）</td><td><b>检察院批准或决定</b>；法院决定</td><td>公安（<b>2 人以上</b>）</td><td>羁押至案件办结（侦查羁押 2+1+2+2 个月）</td><td>1 日抵 1 日</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tb"><table>
+    <thead><tr><th>措施</th><th>核心条件</th></tr></thead>
+    <tbody>
+      <tr><td>拘传</td><td>未被羁押的犯罪嫌疑人、被告人</td></tr>
+      <tr><td>取保候审</td><td>可能判轻刑、无社会危险性、疾病孕哺、羁押期满需变更</td></tr>
+      <tr><td>监视居住</td><td>逮捕的替代措施 5 项 + 取保的替代措施</td></tr>
+      <tr><td>拘留</td><td>现行犯、重大嫌疑分子（7 种先行拘留情形）</td></tr>
+      <tr><td>逮捕</td><td>有证据证明犯罪事实 + 可能判徒刑以上 + 取保不足以防社会危险</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="chain">
+    <div class="node"><span class="h">立案侦查</span><span class="p">拘传 12h / 24h</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">需要继续控制人身吗？</span><span class="p">情节较轻 → 取保候审 12 个月｜不宜取保 → 监视居住 6 个月｜紧急 → 刑事拘留</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">提请检察院批准逮捕</span><span class="p">批准 → 逮捕；不批准 → 立即释放或变更为取保 / 监居</span></div>
+  </div>
+  <div class="note tip"><span class="lb">💡 一句话区分</span><p><b>拘传是“叫你来”，取保 / 监居是“放你走但不许乱跑”，拘留 / 逮捕是“关起来”。</b></p></div>
+
+  <h3 class="sub"><span class="no">4.2</span>取保候审</h3>
+  <p><b>决定与执行</b>：公检法决定，公安执行。<b>期限</b>：<mark>12 个月</mark>。</p>
+  <h4>适用条件（4 项）</h4>
+  <ol>
+    <li>可能判处管制、拘役或者独立适用附加刑的；</li>
+    <li>可能判处有期徒刑以上刑罚，采取取保候审不致发生社会危险性的；</li>
+    <li>患有严重疾病、生活不能自理，怀孕或正在哺乳自己婴儿的妇女，取保不致发生社会危险性的；</li>
+    <li>羁押期限届满，案件尚未办结，需要采取取保候审的。</li>
+  </ol>
+  <div class="note warn"><span class="lb">⚠️ 禁止条件</span><p>对<b>累犯、犯罪集团的主犯</b>、以自伤自残办法逃避侦查的、严重暴力犯罪的嫌疑人不得取保——但患有严重疾病生活不能自理、怀孕或哺乳自己婴儿的妇女，以及羁押期限届满案件未办结的除外。</p></div>
+  <p><b>保证方式</b>：保证人保证与保证金保证<b>不能同时适用</b>；对未成年人<b>应当优先适用保证人保证</b>。</p>
+  <div class="tb"><table>
+    <thead><tr><th>保证金保证</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>金额</td><td><mark>1000 元以上</mark>；未成年人起点 <mark>500 元</mark>；省级公安可按本地区经济状况适当上浮上限</td></tr>
+      <tr><td>形式</td><td>只能是<b>人民币</b></td></tr>
+      <tr><td>收取</td><td>存入执行机关指定银行的<b>专门账户</b>（县级以上公安应设取保候审保证金专门账户，委托银行代收、保管、退还，并向上一级公安备案）</td></tr>
+      <tr><td>退还</td><td>未违反规定的，凭解除取保候审通知或有关法律文书到银行领取</td></tr>
+      <tr><td>缴纳期限</td><td>收到收取保证金通知书后 <mark>3 日以内</mark>向专门账户<b>一次性</b>缴纳，<b>不能分期</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tb"><table>
+    <thead><tr><th>保证人保证</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>保证人条件（4 项）</td><td>①与本案无关；②有能力履行保证义务（监督、报告）；③享有政治权利、人身自由未受限；④有固定住所和收入</td></tr>
+      <tr><td>行政责任</td><td>未履行保证义务的，处 <mark>1000 元以上 2 万元以下</mark>罚款（由公安机关执行）</td></tr>
+      <tr><td>刑事责任</td><td>构成犯罪依法追究；<b>无民事责任</b></td></tr>
+      <tr><td>未成年人</td><td><b>优先适用保证人保证</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="branch">
+    <div class="col"><span class="tag">法定义务（5 项）</span>
+      <p>①未经批准不得离开所居住的市、县；②住址、工作单位、联系方式变动，<mark>24 小时</mark>内向执行机关报告；③传讯时及时到案；④不得以任何形式干扰证人作证；⑤不得毁灭、伪造证据或串供</p>
+    </div>
+    <div class="col"><span class="tag">酌定义务（4 项）</span>
+      <p>①不得进入特定场所；②不得与特定人员会见或通信；③不得从事特定活动；④将护照等出入境证件、驾驶证交执行机关保存</p>
+    </div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>保证金收取审批</th><th>流程</th></tr></thead>
+    <tbody>
+      <tr><td>5 万元以下</td><td>办案部门呈报 → 县级法制审核 → 县局负责人审批</td></tr>
+      <tr><td>5 万元以上</td><td>县局法制审核 → 县局负责人审批 → 呈市局负责人批准</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">4.3</span>监视居住</h3>
+  <p><b>期限</b>：<mark>6 个月</mark>。<b>决定与执行</b>：公检法均可决定，公安执行（住处或指定居所所在地派出所执行）。</p>
+  <div class="note"><span class="lb">折抵</span><p>判处管制的，1 日抵 1 日；判处拘役、有期徒刑的，<b>监视居住 2 日折抵刑期 1 日</b>。</p></div>
+  <div class="branch">
+    <div class="col"><span class="tag">逮捕替代（5 项）</span>
+      <p>①患严重疾病、生活不能自理；②怀孕或正在哺乳自己婴儿的妇女；③系生活不能自理者的唯一扶养人；④因案件特殊情况或办案需要更适宜；⑤羁押期限届满案件未办结</p>
+    </div>
+    <div class="col"><span class="tag">取保替代</span>
+      <p>符合取保候审条件，但<b>交不起保证金，也不能提出保证人</b>的</p>
+    </div>
+  </div>
+  <h4>指定居所监视居住</h4>
+  <ol>
+    <li>应在住处执行；无固定住所的可指定居所执行；</li>
+    <li>涉嫌<b>危害国家安全、恐怖活动</b>犯罪，在住所有碍侦查的，经<b>上一级</b>公安批准也可指定居所执行（<b>只有国、恐，没有黑、毒</b>）；</li>
+    <li>指定监居的，<mark>24 小时</mark>内通知家属，除非无家属、联系不上、不可抗力阻碍或告知有碍案件公正办理；</li>
+    <li>执行后 24 小时内依法通知家属和辩护律师，并将文书一式两份抄送同级检察院案件管理部门；<b>住讯分离</b>。</li>
+  </ol>
+  <div class="tb"><table>
+    <thead><tr><th>被监视居住人义务（6 项）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>①未经批准不得擅自离开执行住所</td><td>——</td></tr>
+      <tr><td>②未经批准不得擅自会见他人或以任何方式通信</td><td><b>不限制共同居住人和律师</b></td></tr>
+      <tr><td>③不得以任何形式干扰证人作证</td><td>——</td></tr>
+      <tr><td>④传讯时及时到案</td><td>——</td></tr>
+      <tr><td>⑤不得毁灭、伪造证据或串供</td><td>——</td></tr>
+      <tr><td>⑥护照、身份证件、驾驶证交执行机关保存</td><td>——</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tb"><table>
+    <thead><tr><th>执行方法</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>执行主体</td><td>住处或指定居所所在地派出所执行，办案部门可协助</td></tr>
+      <tr><td>离开 / 会见审批</td><td>经负责执行的派出所或办案部门负责人批准才可离开住所、会见他人或通信；<b>检法决定监居的，须决定机关同意</b></td></tr>
+      <tr><td>侦查</td><td>不停止对案件的侦查</td></tr>
+      <tr><td>通信监控</td><td>侦查期间可对电话、传真、信函、邮件、网络等通信进行监控</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>取保方式</td><td>保证人保证与保证金保证<b>只用一个</b>，不能同时并用</td></tr>
+      <tr><td>未成年人</td><td>应当优先适用保证人保证</td></tr>
+      <tr><td>保证人条件</td><td>有能力履行保证义务；人身自由未受限；有固定住处和收入</td></tr>
+      <tr><td>保证人不符合</td><td>可改为缴纳保证金保证（择一适用）</td></tr>
+      <tr><td>取保 / 监居期限</td><td>取保 <mark>12 个月</mark>；监居 <mark>6 个月</mark></td></tr>
+      <tr><td>共同点</td><td>期间侦查活动<b>不停止</b>，与侦查羁押期限不是一回事</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===== 五、刑事拘留与逮捕 ===== -->
+<section class="chapter" id="ch5">
+  <h2 class="ch"><span class="num">五</span><span class="txt">刑事拘留与逮捕</span></h2>
+
+  <h3 class="sub"><span class="no">5.1</span>刑事拘留</h3>
+  <p><b>决定 / 执行</b>：公检决定，公安执行。<b>对象</b>：现行犯或重大嫌疑分子。</p>
+  <div class="tb"><table>
+    <thead><tr><th>期限类型</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>一般</td><td><mark>3+7</mark>：公安 3 日内提请逮捕，检察院收到提捕书 <mark>7 天</mark>内决定</td></tr>
+      <tr><td>复杂</td><td><mark>7+7</mark>：特殊情况提请时间可延长 <mark>1—4 天</mark></td></tr>
+      <tr><td>多次 · 结伙 · 流窜</td><td><mark>30+7</mark>；不讲真实姓名住址、身份不明的，拘留期限<b>自身份查清之日起算</b>，但不停止侦查</td></tr>
+    </tbody>
+  </table></div>
+  <h4>先行拘留 7 种情形</h4>
+  <div class="note"><span class="lb">📌 证件规则</span><p>拘留人时<b>必须有拘留证</b>；但<b>先行拘留</b>可以先拘留、后补办拘留证。</p></div>
+  <ol>
+    <li>正在预备犯罪、实行犯罪或在犯罪后即时被发觉的；</li>
+    <li>被害人或在场亲眼看见的人指认他犯罪的；</li>
+    <li>在身边或住处发现有犯罪证据的；</li>
+    <li>犯罪后企图自杀、逃跑或在逃的；</li>
+    <li>有毁灭、伪造证据或串供可能的；</li>
+    <li>不讲真实姓名、住址，身份不明的；</li>
+    <li>有流窜作案、多次作案、结伙作案重大嫌疑的。</li>
+  </ol>
+  <h4>二十四小时内的三项义务</h4>
+  <div class="tb"><table>
+    <thead><tr><th>义务</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>送看守所</td><td>拘留后应立即送看守所羁押，<b>至迟不超过 24 小时</b>；异地执行无法及时押解的，应在宣布拘留后送抓获地看守所，<b>不超过 24 小时</b>；到达管辖地后立即送看守所</td></tr>
+      <tr><td>通知家属</td><td>拘留后 <mark>24 小时</mark>内通知家属（危害国家安全、恐怖活动犯罪通知可能有碍侦查的除外）</td></tr>
+      <tr><td>讯问</td><td>应在 <mark>24 小时</mark>内讯问</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">5.2</span>逮捕</h3>
+  <p><b>决定 / 执行</b>：检察院批准或决定；法院决定；公安执行（<b>2 名以上</b>）。</p>
+  <div class="branch">
+    <div class="col"><span class="tag">应当逮捕</span>
+      <p>①有证据证明犯罪事实，可能判徒刑以上，取保不足以防止社会危险性；②有证据证明犯罪事实，可能判 <mark>10 年以上</mark>；③有证据证明犯罪事实，可能判徒刑以上，<b>曾经故意犯罪或身份不明</b></p>
+    </div>
+    <div class="col"><span class="tag">可以 / 可以不捕</span>
+      <p><b>可以逮捕</b>：被取保、监居的可能判徒刑以下刑罚者，违反规定严重影响诉讼进行</p><p><b>可以不捕</b>：认罪认罚、罪行较轻且无其他重大嫌疑，可作出不批捕或不予逮捕决定</p>
+    </div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>执行逮捕要点</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>人数</td><td><b>两人以上</b>执行，立即送看守所羁押</td></tr>
+      <tr><td>证件</td><td>必须出示<b>逮捕证</b>，由县级公安机关负责人签发</td></tr>
+      <tr><td>通知</td><td><mark>24 小时</mark>内将逮捕原因和羁押处所通知家属，无法通知除外</td></tr>
+      <tr><td>讯问</td><td><mark>24 小时</mark>内讯问</td></tr>
+      <tr><td>异地执行</td><td>应通知所在地公安配合</td></tr>
+      <tr><td>关键区别</td><td>逮捕必须有证，<b>没有“先行逮捕”</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note tip"><span class="lb">💡 不批捕的救济</span><p>已经拘留的<b>立即释放</b>；需要继续侦查且符合取保候审或监视居住条件的，<b>变更强制措施</b>为取保候审或监视居住。</p></div>
+</section>
+
+<!-- ===== 六、律师参与 ===== -->
+<section class="chapter" id="ch6">
+  <h2 class="ch"><span class="num">六</span><span class="txt">律师参与刑事诉讼</span></h2>
+
+  <h3 class="sub"><span class="no">6.1</span>辩护人</h3>
+  <p><b>三种形态</b>：自行辩护、委托辩护、法律援助。</p>
+  <div class="branch">
+    <div class="col"><span class="tag">可以担任（3 类）</span>
+      <p>①律师；②人民团体或嫌疑人、被告人所在单位推荐的人；③嫌疑人、被告人的监护人、亲友</p>
+    </div>
+    <div class="col"><span class="tag">绝对禁止（3 类）</span>
+      <p>①无行为能力或限制行为能力人；②依法被剥夺、限制人身自由的人；③正在被执行刑罚或处于缓刑、假释考验期的人</p>
+    </div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>相对禁止（可经委托准许）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>①公检法、国安、监狱、监察机关现职人员</td><td rowspan="6">上述人员原则上不得担任辩护人，<b>但被告人的监护人、近亲属受被告人委托担任辩护人的，可以准许</b></td></tr>
+      <tr><td>②人民陪审员</td></tr>
+      <tr><td>③与本案审理结果有利害关系的人</td></tr>
+      <tr><td>④外国人或无国籍人</td></tr>
+      <tr><td>⑤被开除公职、被吊销律师或公证员执业证书的人</td></tr>
+      <tr><td>⑥检察官、法官离任后不得在原单位办理的案件中担任辩护人或诉讼代理人</td></tr>
+    </tbody>
+  </table></div>
+  <h4>委托辩护的介入时间</h4>
+  <div class="tb"><table>
+    <thead><tr><th>案件类型</th><th>介入时间</th></tr></thead>
+    <tbody>
+      <tr><td>公诉案件</td><td>自被侦查机关<b>第一次讯问</b>或<b>采取强制措施</b>之日起</td></tr>
+      <tr><td>自诉案件</td><td><b>随时</b></td></tr>
+      <tr><td>侦查阶段的限制</td><td>只能由<b>律师</b>担任辩护人；<b>侦查阶段律师不能阅卷、不能核实证据</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><span class="lb">⚠️ 会见规则</span><p>律师会见嫌疑人时<b>公安民警不在身旁</b>；公安<b>可以录像，不能录音</b>。</p></div>
+  <div class="branch">
+    <div class="col"><span class="tag">侦查阶段权力（3 项）</span>
+      <p>①向公安了解涉嫌罪名和案件有关情况、提出意见；②会见、通信，了解案件情况；③提供法律帮助，代理申诉、控告。<br><b>国恐案件会见需许可</b></p>
+    </div>
+    <div class="col"><span class="tag">审查起诉阶段权力（6 项）</span>
+      <p>①核实证据；②查阅、摘抄、复制案卷材料；③“国恐”案件会见不受限制（不含职务类、监委会犯罪）；④会见通信（三证齐全：律师证、律所证明、委托书或法援公函；<mark>48 小时</mark>内见到人）；⑤调查收集材料、提出辩护意见；⑥申请变更强制措施等</p>
+    </div>
+  </div>
+  <p><b>法律援助情形</b>：盲、聋、哑、精神病、无期、死刑、未成年人，外加<b>缺席判决</b>（逃犯、重大疾病不能出庭）。</p>
+  <div class="note"><span class="lb">📌 同案犯规则</span><p>一名辩护人<b>不得</b>同时为两名以上同案被告人辩护；但<b>两名辩护人可以同时为一名</b>嫌疑人辩护。</p></div>
+
+  <h3 class="sub"><span class="no">6.2</span>值班律师</h3>
+  <p><b>条件</b>：入所羁押时<b>没有委托辩护人</b>，也<b>没有指定辩护</b>，看守所应当告知其有约见值班律师的权利。</p>
+  <div class="tb"><table>
+    <thead><tr><th>值班律师权力（6 项）</th></tr></thead>
+    <tbody>
+      <tr><td>①提供法律咨询，提供程序选择建议</td></tr>
+      <tr><td>②帮助申请变更强制措施</td></tr>
+      <tr><td>③对案件处理提出意见；帮助其及近亲属申请法律援助</td></tr>
+      <tr><td>④释明认罪性质和法律规定</td></tr>
+      <tr><td>⑤对指控罪名、量刑建议、诉讼程序适用提出意见</td></tr>
+      <tr><td>⑥犯罪嫌疑人签署认罪认罚具结书时<b>在场</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note tip"><span class="lb">💡 时限</span><p>嫌疑人、被告人有权向看守所申请值班律师法律帮助的，看守所应在 <mark>24 小时</mark>内通知值班律师。</p></div>
+</section>
+<!-- ===== 七、刑法总则 ===== -->
+<section class="chapter" id="ch7">
+  <h2 class="ch"><span class="num">七</span><span class="txt">刑法总则基础</span></h2>
+
+  <h3 class="sub"><span class="no">7.1</span>管辖</h3>
+  <div class="tb"><table>
+    <thead><tr><th>管辖类型</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td><b>属地管辖</b></td><td>领域包括领陆、领水、地下层、驻外使领馆、船舶、航空器；犯罪地包括行为地、结果地之一</td></tr>
+      <tr><td><b>属地例外</b></td><td>享有外交特权与豁免权的外国人在境内犯罪，通过<b>外交途径</b>解决；民族自治区、港澳台适用本地区刑法</td></tr>
+      <tr><td><b>属人管辖</b></td><td>最高 <mark>3 年以下</mark>有期徒刑的可以不予追究；<b>国家工作人员和军人一律追究</b></td></tr>
+      <tr><td><b>保护管辖</b></td><td>外国人对我国公民犯罪：<b>重罪原则</b>（按我国刑法最低刑须 3 年以上）＋<b>双重犯罪原则</b>（按犯罪地法律也应受刑罚处罚）</td></tr>
+      <tr><td><b>普遍管辖</b></td><td>我国缔结或参加的国际条约所规定的犯罪</td></tr>
+      <tr><td><b>时间效力</b></td><td><b>从旧兼从轻</b>原则</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">7.2</span>刑事责任年龄与责任能力</h3>
+  <div class="tb"><table>
+    <thead><tr><th>情形</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>不满 12 周岁</td><td>完全不负刑事责任</td></tr>
+      <tr><td>12—14 周岁</td><td>犯故意杀人、故意伤害罪，致人死亡或以特别残忍手段致人严重残疾，情节恶劣，经<b>最高检核准追诉</b>的，应当负刑事责任</td></tr>
+      <tr><td>14—16 周岁</td><td>对<b>八种</b>行为负责：故意杀人、故意伤害致人重伤或死亡、强奸、抢劫、贩卖毒品、放火、爆炸、投放危险物质罪</td></tr>
+      <tr><td>已满 16 周岁</td><td>完全负刑事责任</td></tr>
+      <tr><td>14—18 周岁</td><td><b>应当</b>从轻或减轻处罚</td></tr>
+      <tr><td>已满 75 周岁</td><td>故意犯罪<b>可以</b>从轻或减轻；过失犯罪<b>应当</b>从轻或减轻</td></tr>
+      <tr><td>精神病人</td><td>完全丧失辨认 / 控制能力→不负刑责；尚未完全丧失→应负刑责但<b>可以</b>从轻减轻；间歇性精神病人在精神正常时犯罪→应负刑责</td></tr>
+      <tr><td>生理性醉酒</td><td><b>应当</b>负刑事责任</td></tr>
+      <tr><td>又聋又哑或盲人</td><td><b>可以</b>从轻、减轻或免除处罚</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">7.3</span>犯罪形态与排除犯罪事由</h3>
+  <p><b>犯罪构成（四要件）</b>：犯罪客体（侵害的法益）＋客观方面（行为、结果、因果关系）＋主体（责任年龄、责任能力、特殊身份）＋主观方面（故意、过失）。</p>
+  <div class="tb"><table>
+    <thead><tr><th>形态 / 事由</th><th>成立条件</th><th>法律后果</th></tr></thead>
+    <tbody>
+      <tr><td><b>犯罪预备</b></td><td>为犯罪准备工具、制造条件，因意志以外原因未着手</td><td>可以比照既遂<b>从轻、减轻或免除</b></td></tr>
+      <tr><td><b>犯罪未遂</b></td><td>已着手实行，因<b>意志以外</b>原因未得逞</td><td>可以比照既遂<b>从轻或减轻</b></td></tr>
+      <tr><td><b>犯罪中止</b></td><td>过程中<b>自动</b>放弃或自动有效防止结果</td><td>未造成损害→<b>应当免除</b>；造成损害→<b>应当减轻</b></td></tr>
+      <tr><td><b>正当防卫</b></td><td>针对<b>正在进行</b>的不法侵害，保护合法权益</td><td>不负刑责；明显超过必要限度造成重大损害→防卫过当，<b>应当减轻或免除</b></td></tr>
+      <tr><td><b>特殊防卫</b></td><td>对正在进行的<b>行凶、杀人、抢劫、强奸、绑架</b>等严重危及人身安全的暴力犯罪</td><td>造成不法侵害人伤亡<b>不属于过当</b>，不负刑责</td></tr>
+      <tr><td><b>紧急避险</b></td><td>为避免<b>正在发生</b>的危险，<b>不得已</b>损害另一较小合法权益</td><td>不负刑责；超过必要限度→<b>应当减轻或免除</b>；<b>职务业务上有特定责任的人不适用</b>（消防员、警察）</td></tr>
+      <tr><td><b>意外事件 / 不可抗力</b></td><td>客观上造成损害，但不是故意或过失，而是不能预见 / 不能抗拒</td><td><b>不是犯罪</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note tip"><span class="lb">💡 一句话辨</span><p><b>防卫打“侵害人”，避险伤“第三人”；防卫看“正在进行”，避险看“不得已”。</b></p></div>
+
+  <h3 class="sub"><span class="no">7.4</span>共同犯罪与量刑情节</h3>
+  <div class="tb"><table>
+    <thead><tr><th>项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td><b>共同犯罪</b></td><td><b>2 人以上共同故意</b>犯罪；2 人以上共同<b>过失</b>犯罪<b>不以共同犯罪论处</b></td></tr>
+      <tr><td><b>主犯 / 从犯</b></td><td>组织、领导犯罪集团或起主要作用的是主犯；次要、辅助作用的是从犯，<b>应当</b>从轻、减轻或免除</td></tr>
+      <tr><td><b>胁从犯</b></td><td>被胁迫参加犯罪的，<b>应当</b>减轻或免除</td></tr>
+      <tr><td><b>教唆犯</b></td><td>按其在共同犯罪中所起作用处罚；教唆<b>不满 18 周岁</b>的人犯罪<b>从重</b>；被教唆人没犯被教唆之罪的，可以从轻或减轻</td></tr>
+      <tr><td><b>自首</b></td><td>犯罪后<b>自动投案</b>＋如实供述，<b>可以</b>从轻或减轻，犯罪较轻的<b>可以免除</b>；准自首：被采取强制措施的人、服刑罪犯如实供述司法机关<b>还未掌握</b>的本人其他罪行</td></tr>
+      <tr><td><b>坦白</b></td><td>被动到案后如实供述，<b>可以</b>从轻；因坦白避免特别严重后果的，<b>可以</b>减轻</td></tr>
+      <tr><td><b>立功</b></td><td>一般立功：可以从轻或减轻；<b>重大立功</b>：可以减轻或免除</td></tr>
+      <tr><td><b>一般累犯</b></td><td>被判处有期徒刑以上，刑罚执行完毕或赦免后 <mark>5 年内</mark>再犯应判有期徒刑以上之罪，前后均<b>故意</b>且犯罪时满 18 周岁 → <b>应当从重</b>；<b>不得取保、不得缓刑、不得假释</b></td></tr>
+      <tr><td><b>特别累犯</b></td><td>危害国家安全、恐怖活动、黑社会性质组织犯罪，<b>任何时候</b>再犯同类罪，均以累犯论</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">7.5</span>刑罚种类、缓刑与假释</h3>
+  <div class="tb"><table>
+    <thead><tr><th>主刑</th><th>期限</th><th>关键点</th></tr></thead>
+    <tbody>
+      <tr><td>管制</td><td><mark>3 个月—2 年</mark>（数罪并罚不超过 3 年）</td><td>不予关押，社区矫正；羁押 1 日折抵管制 <b>2 日</b></td></tr>
+      <tr><td>拘役</td><td><mark>1 个月—6 个月</mark>（并罚不超过 1 年）</td><td>就近执行，每月可回家 1—2 天，参加劳动酌发报酬</td></tr>
+      <tr><td>有期徒刑</td><td><mark>6 个月—15 年</mark></td><td>数罪并罚：总和不满 35 年最高 <b>20 年</b>；35 年以上最高 <b>25 年</b></td></tr>
+      <tr><td>无期徒刑</td><td>——</td><td>剥夺自由终身</td></tr>
+      <tr><td>死刑</td><td>——</td><td>犯罪时不满 18 周岁、审判时怀孕妇女不适用；审判时满 75 周岁一般不适用（特别残忍手段致人死亡除外）</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>附加刑</b>：罚金、剥夺政治权利、没收财产、驱逐出境（仅对外国人）。</p>
+  <div class="tb"><table>
+    <thead><tr><th>制度</th><th>条件</th><th>期限 / 限制</th></tr></thead>
+    <tbody>
+      <tr><td><b>缓刑</b></td><td>拘役、<mark>3 年以下</mark>有期徒刑，情节较轻、有悔罪表现、无再犯危险、对社区无重大不良影响</td><td>考验期：拘役 2 个月—1 年；有期徒刑 1—5 年（不得低于原判刑期）。<b>累犯、犯罪集团首要分子不适用</b>；不满 18 周岁、怀孕妇女、满 75 周岁<b>应当</b>缓刑</td></tr>
+      <tr><td><b>假释</b></td><td>有期徒刑执行 <mark>1/2 以上</mark>，无期实际执行 <mark>13 年以上</mark>，确有悔改、不致再危害社会</td><td><b>累犯</b>及故意杀人、强奸、抢劫、绑架、放火、爆炸、投放危险物质、有组织暴力犯罪被判 <mark>10 年以上</mark>者<b>不得假释</b></td></tr>
+      <tr><td><b>减刑</b></td><td>管制、拘役、有期徒刑、无期徒刑</td><td>减刑后实际执行：有期徒刑不少于原判 <b>1/2</b>；无期不少于 <b>13 年</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><span class="lb">⚠️ 高频坑</span><p>缓刑、假释都<b>不适用于累犯</b>；缓刑还排除<b>犯罪集团首要分子</b>。管制折抵是“羁押 1 日抵 2 日”，拘留、逮捕是“1 日抵 1 日”，别记反。</p></div>
+</section>
+
+<!-- ===== 八、法律基础 ===== -->
+<section class="chapter" id="ch8">
+  <h2 class="ch"><span class="num">八</span><span class="txt">法律基础知识</span></h2>
+
+  <h3 class="sub"><span class="no">8.1</span>法的特性</h3>
+  <ol>
+    <li>法律作为行为规范，核心特征在于它由<b>国家制定或认可</b>，并由<b>国家强制力保证实施</b>；</li>
+    <li>法的效力范围具有“普遍适用性”；</li>
+    <li>法不是针对某一个人或某一类人，而是对所有符合法律规定的人均适用。</li>
+  </ol>
+
+  <h3 class="sub"><span class="no">8.2</span>全过程人民民主</h3>
+  <p>不仅有完整的制度程序，而且有完整的参与实践。实现了<b>过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志</b>相统一，是<b>全链条、全方位、全覆盖</b>的民主，是最广泛、最真实、最管用的社会主义民主。</p>
+
+  <h3 class="sub"><span class="no">8.3</span>正当法律程序价值</h3>
+  <ol>
+    <li>有利于实现和保障公民权利；</li>
+    <li>是规范和约束权力的有效手段；</li>
+    <li>能够有效解决纠纷，提高纠纷解决方案的接受度；</li>
+    <li>是法律权威的保障。</li>
+  </ol>
+
+  <h3 class="sub"><span class="no">8.4</span>人权</h3>
+  <p>包括生命权、身体权、健康权、姓名权、肖像权、名誉权、荣誉权、隐私权等人格权，以及婚姻自主权。</p>
+</section>
+<!-- ===== 九、时限总表 ===== -->
+<section class="chapter" id="ch9">
+  <h2 class="ch"><span class="num">九</span><span class="txt">时限总表（时间专区）</span></h2>
+  <p class="lead">记忆原则：<b>先分族（小时 / 日 / 月 / 年），再记起算点，最后记“能不能延长”</b>。所有“可以延长”几乎都要“经批准”，这是最爱的设错点。</p>
+
+  <div class="bars">
+    <div class="bar"><div class="t"><span class="n">行政办案 30 日</span><span>基础期限</span></div><div class="r"><i style="width:33%"></i></div></div>
+    <div class="bar"><div class="t"><span class="n">+30 日</span><span>重大复杂，上一级批准</span></div><div class="r"><i style="width:66%"></i></div></div>
+    <div class="bar"><div class="t"><span class="n">最长 90 日</span><span>延长 2 次为限</span></div><div class="r"><i class="red" style="width:100%"></i></div></div>
+    <div class="bar"><div class="t"><span class="n">快办 48 小时</span><span>到案后，不得延长</span></div><div class="r"><i class="green" style="width:18%"></i></div></div>
+  </div>
+
+  <h3 class="sub"><span class="no">9.1</span>行政案件时限总表</h3>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>起算点</th><th>时限</th><th>能否延长</th></tr></thead>
+    <tbody>
+      <tr><td>移送有管辖权单位</td><td>受理</td><td><mark>24 小时</mark>内移送并告知</td><td>——</td></tr>
+      <tr><td>受案后办案期限</td><td>受案 / 立案</td><td><mark>30 日</mark></td><td>上一级批准 +30 日，最多 2 次，<b>最长 90 日</b>；鉴定、听证、逃跑期间不计入</td></tr>
+      <tr><td>传唤后询问查证</td><td><b>到案时</b></td><td>一般 <mark>8 小时</mark></td><td>复杂、可能拘留 <mark>24 小时</mark></td></tr>
+      <tr><td>继续盘问</td><td>到案</td><td>一般 <mark>12 小时</mark></td><td>负责人批准 24 小时；县级以上批准 48 小时</td></tr>
+      <tr><td>通知家属</td><td>——</td><td>行政案件无“通知家属”硬性要求（拘留才通知）</td><td>——</td></tr>
+      <tr><td>快速办理出决定</td><td><b>到案后</b></td><td><mark>48 小时</mark></td><td><b>不得延长</b></td></tr>
+      <tr><td>先行登记保存</td><td>保存之日</td><td><mark>7 日</mark>内作出处理</td><td>逾期<b>自动解除</b></td></tr>
+      <tr><td>扣押、扣留、查封</td><td>实施之日</td><td><mark>30 日</mark></td><td>经批准 +30 日；鉴定期间不计入</td></tr>
+      <tr><td>重新鉴定申请</td><td>收到意见复印件</td><td><mark>3 日</mark>内提出</td><td>——</td></tr>
+      <tr><td>不予重新 / 补充鉴定通知</td><td>作出决定</td><td><mark>3 日</mark>内书面通知</td><td>——</td></tr>
+      <tr><td>听证</td><td>告知后</td><td>申请 5 日；机关 2 日决定；7 日前送达；收到申请 10 日内举行</td><td>——</td></tr>
+      <tr><td>处罚决定书送达</td><td>宣告</td><td>当场交付；不能当场宣告的 <mark>2 日</mark>内</td><td>——</td></tr>
+      <tr><td>罚款缴纳</td><td>收到决定书</td><td><mark>15 日</mark>内</td><td>逾期每日加处 3%，不超过本金</td></tr>
+      <tr><td>行政拘留</td><td>入所</td><td><mark>1—15 日</mark>，合并 <mark>≤20 日</mark></td><td>——</td></tr>
+      <tr><td>暂缓执行审查</td><td>收到申请</td><td><mark>24 小时</mark>内决定</td><td>——</td></tr>
+      <tr><td>涉案财物移交</td><td>提取 / 接收</td><td><mark>24 小时</mark>内移交专管人员</td><td>需鉴定的，批准后完成起 24 小时内</td></tr>
+      <tr><td>治安违法追究时效</td><td>发生 / 终了之日</td><td><mark>6 个月</mark></td><td>连续、继续状态从<b>行为终了</b>起算</td></tr>
+      <tr><td>其他行政违法时效</td><td>同上</td><td><mark>2 年</mark>（涉公民生命健康、金融安全且有后果 <mark>5 年</mark>）</td><td>——</td></tr>
+      <tr><td>行政复议申请</td><td>知道行政行为</td><td><mark>60 日</mark></td><td>——</td></tr>
+      <tr><td>行政复议决定</td><td>受理</td><td>一般 <mark>60 日</mark></td><td>可延长 30 日</td></tr>
+      <tr><td>行政诉讼起诉</td><td>知道或应当知道</td><td><mark>6 个月</mark>；经复议的收到决定书 <mark>15 日</mark>内</td><td>——</td></tr>
+      <tr><td>国家赔偿请求</td><td>知道侵权之日</td><td><mark>2 年</mark></td><td>——</td></tr>
+      <tr><td>申请法院执行</td><td>履行期限届满</td><td><mark>3 个月</mark>内申请</td><td>——</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">9.2</span>刑事案件时限总表</h3>
+  <div class="chain">
+    <div class="node"><span class="h">受案 → 立案</span><span class="p">立案审查 7 日 / 30 日 / +30 日</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">强制措施</span><span class="p">拘传 12h / 24h；取保 12 个月；监居 6 个月</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">拘留 → 批捕</span><span class="p">3+7 / 7+7 / 30+7</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">侦查羁押 → 侦查终结</span><span class="p">2+1+2+2 个月</span></div>
+    <div class="arrow">▼</div>
+    <div class="node"><span class="h">审查起诉 → 提起公诉</span><span class="p">1 个月 + 15 日</span></div>
+  </div>
+  <div class="tb"><table>
+    <thead><tr><th>事项</th><th>起算点</th><th>时限</th><th>能否延长</th></tr></thead>
+    <tbody>
+      <tr><td>立案审查</td><td>受案</td><td>一般 <mark>7 日</mark></td><td>重大复杂经县级以上批准 30 日；特别重大经上一级批准再 30 日</td></tr>
+      <tr><td>拘传</td><td>到案</td><td>一般 <mark>12 小时</mark></td><td>重大复杂需拘留逮捕，经部门负责人批准 <mark>24 小时</mark>；不得连续拘传</td></tr>
+      <tr><td>拘留后送看守所</td><td>拘留</td><td>至迟 <mark>24 小时</mark></td><td>——</td></tr>
+      <tr><td>拘留后通知家属</td><td>拘留</td><td><mark>24 小时</mark>内（无法通知、国恐有碍侦查除外）</td><td>——</td></tr>
+      <tr><td>拘留后讯问</td><td>拘留</td><td><mark>24 小时</mark>内</td><td>——</td></tr>
+      <tr><td>拘留 → 提请批捕</td><td>拘留</td><td>一般 <mark>3 日</mark>，特殊 +1—4 日（共 7 日）；流窜多次结伙 <mark>30 日</mark></td><td>——</td></tr>
+      <tr><td>检察院审查批捕</td><td>收到提请</td><td><mark>7 日</mark></td><td>——</td></tr>
+      <tr><td>逮捕后侦查羁押</td><td>逮捕</td><td><mark>2 个月</mark></td><td>复杂经上一级检察院 +1 个月；四类案件经省检 +2 个月；可能判 10 年以上经省检再 +2 个月，<b>最长 7 个月</b></td></tr>
+      <tr><td>取保候审</td><td>决定之日</td><td><mark>12 个月</mark></td><td>不得延长，期满解除</td></tr>
+      <tr><td>监视居住</td><td>决定之日</td><td><mark>6 个月</mark></td><td>不得延长，期满解除</td></tr>
+      <tr><td>技术侦查</td><td>批准之日</td><td><mark>3 个月</mark></td><td>可延长，每次不超过 3 个月</td></tr>
+      <tr><td>冻结存款、汇款</td><td>冻结之日</td><td><mark>6 个月</mark></td><td>可依法续冻</td></tr>
+      <tr><td>审查起诉</td><td>收到移送</td><td><mark>1 个月</mark></td><td>重大复杂 +15 日；退回补侦后重新计算</td></tr>
+      <tr><td>退回补充侦查</td><td>退回</td><td>每次 <mark>1 个月</mark>，最多 <mark>2 次</mark></td><td>——</td></tr>
+      <tr><td>不起诉申诉</td><td>收到决定书</td><td><mark>7 日</mark>内</td><td>——</td></tr>
+      <tr><td>上诉</td><td>判决书送达</td><td>判决 <mark>10 日</mark>、裁定 <mark>5 日</mark></td><td>——</td></tr>
+      <tr><td>抗诉</td><td>收到判决书</td><td><mark>10 日</mark></td><td>——</td></tr>
+      <tr><td>精神病鉴定</td><td>委托鉴定</td><td>时间<b>不计入</b>办案期限</td><td>——</td></tr>
+      <tr><td>刑事追诉时效</td><td>犯罪之日 / 连续犯终了</td><td>最高刑 &lt;5 年→<mark>5 年</mark>；5—10 年→<mark>10 年</mark>；10 年以上→<mark>15 年</mark>；无期死刑→<mark>20 年</mark>（20 年后须最高检核准）</td><td>——</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub"><span class="no">9.3</span>高频易混数字：分组对比</h3>
+  <div class="nums">
+    <div class="n"><span class="v">8 小时</span><span class="x">行政：传唤后询问查证一般时限</span></div>
+    <div class="n"><span class="v">12 小时</span><span class="x">行政：继续盘问基础｜刑事：拘传一般</span></div>
+    <div class="n"><span class="v">24 小时</span><span class="x">行政：可能拘留的询问上限、财物移交、管辖移送、暂缓审查｜刑事：送所、通知、首讯</span></div>
+    <div class="n"><span class="v">48 小时</span><span class="x">行政：快办出结果、继续盘问上限</span></div>
+    <div class="n"><span class="v">3 日</span><span class="x">重新鉴定申请、不予重新鉴定通知、无关扣押物退还、拘留一般提捕</span></div>
+    <div class="n"><span class="v">7 日</span><span class="x">先行登记保存处理、立案审查一般、不起诉申诉、听证通知提前、审查批捕</span></div>
+    <div class="n"><span class="v">15 日</span><span class="x">罚款缴纳、拘留单次上限、审查起诉延长、复议后起诉</span></div>
+    <div class="n"><span class="v">30 日</span><span class="x">行政办案基础、扣押查封、立案审查重大复杂、出入境拘留审查、流窜多次结伙拘留</span></div>
+    <div class="n"><span class="v">1 个月</span><span class="x">审查起诉基础、退回补侦每次、逮捕后羁押每档</span></div>
+    <div class="n"><span class="v">6 个月</span><span class="x">监视居住、治安追诉时效、行政诉讼起诉、冻结</span></div>
+    <div class="n"><span class="v">12 个月</span><span class="x">取保候审期限</span></div>
+    <div class="n"><span class="v">2 年</span><span class="x">其他行政违法时效、国家赔偿请求时效</span></div>
+    <div class="n"><span class="v">5/10/15/20 年</span><span class="x">刑事追诉时效四档</span></div>
+    <div class="n"><span class="v">20 / 25 年</span><span class="x">有期徒刑并罚上限（总和 &lt;35 年→20；≥35 年→25）</span></div>
+  </div>
+
+  <h3 class="sub"><span class="no">9.4</span>时限速记口诀</h3>
+  <div class="note tip">
+    <span class="lb">💡 六句诀</span>
+    <ul>
+      <li><b>行政</b>：“八二四、十二二四四八”——询问 8/24，盘问 12/24/48，快办 48。</li>
+      <li><b>刑事</b>：“三七三十加七”——拘留 3、7、30，加检察院 7 日。</li>
+      <li><b>羁押</b>：“二一二二，最长七月”——逮捕后 2+1+2+2=7 个月。</li>
+      <li><b>两保</b>：“取保十二月，监居六个月”。</li>
+      <li><b>时效</b>：“治安六月、其他两年；刑事五、十、十五、二十”。</li>
+      <li><b>万能规律</b>：凡是“延长”必“经批准”，凡是“期满”必“解除 / 释放 / 退还”。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 十、速记易错 ===== -->
+<section class="chapter" id="ch10">
+  <h2 class="ch"><span class="num">十</span><span class="txt">速记口诀与易错清单</span></h2>
+
+  <h3 class="sub"><span class="no">10.1</span>一句话概括</h3>
+  <div class="note"><span class="lb">主线</span><p>接报先登记、收证给清单、当场出回执；现场先处置保护；受案后分管辖、分刑事行政；取证一般两人以上、手续和笔录齐全；刑事 7 日内审查立案，行政及时调查；最后依法处理、送达告知、涉案财物处理、立卷归档。</p></div>
+
+  <h3 class="sub"><span class="no">10.2</span>高频数字速记</h3>
+  <p class="lead">完整版见第九章，这里只留最容易被出题的数字。</p>
+  <div class="nums">
+    <div class="n"><span class="v">3 个当场</span><span class="x">当场登记、当场收证清单、当场出回执</span></div>
+    <div class="n"><span class="v">2 名民警</span><span class="x">询问、搜查、检查、勘验、行政强制措施不得少于 2 人</span></div>
+    <div class="n"><span class="v">8 / 24</span><span class="x">行政询问查证：一般 8h，可能拘留 24h</span></div>
+    <div class="n"><span class="v">12/24/48</span><span class="x">继续盘问三级时限</span></div>
+    <div class="n"><span class="v">48 小时</span><span class="x">快办到案后出决定，不得延长</span></div>
+    <div class="n"><span class="v">24 小时</span><span class="x">管辖移送、财物移交、送看守所 / 通知 / 首讯、暂缓审查</span></div>
+    <div class="n"><span class="v">3 日</span><span class="x">重新鉴定申请、不予重新鉴定通知、无关物退还</span></div>
+    <div class="n"><span class="v">7 日</span><span class="x">先行登记保存处理、立案审查一般、不起诉申诉</span></div>
+    <div class="n"><span class="v">15 日</span><span class="x">罚款缴纳、拘留单次上限、复议后起诉</span></div>
+    <div class="n"><span class="v">30 日</span><span class="x">行政办案基础、扣押查封、重大复杂立案审查、流窜多次结伙拘留</span></div>
+    <div class="n"><span class="v">30+30×2</span><span class="x">治安办案最长 90 日</span></div>
+    <div class="n"><span class="v">3/7/30+7</span><span class="x">刑事拘留三档，加检察院审查 7 日</span></div>
+    <div class="n"><span class="v">2+1+2+2</span><span class="x">逮捕后侦查羁押最长 7 个月</span></div>
+    <div class="n"><span class="v">12 / 6</span><span class="x">取保 12 个月；监居 6 个月</span></div>
+    <div class="n"><span class="v">5/10/15/20</span><span class="x">刑事追诉时效（年）</span></div>
+    <div class="n"><span class="v">6月/2年/5年</span><span class="x">治安 6 个月；其他行政 2 年；涉生命健康金融安全且有后果 5 年</span></div>
+    <div class="n"><span class="v">60日/6个月</span><span class="x">复议申请 60 日、决定 60 日（可延 30）；起诉 6 个月</span></div>
+    <div class="n"><span class="v">2 年</span><span class="x">国家赔偿请求时效</span></div>
+    <div class="n"><span class="v">3 个月</span><span class="x">技侦有效期（每次不超过 3 个月）；申请法院执行期限</span></div>
+    <div class="n"><span class="v">5人/10张/5件</span><span class="x">辨认：人、照片、物品下限</span></div>
+    <div class="n"><span class="v">1—15 / 20</span><span class="x">行政拘留单次与合并上限</span></div>
+    <div class="n"><span class="v">1 个月 × 2</span><span class="x">退回补充侦查，最多 2 次</span></div>
+    <div class="n"><span class="v">3% / 15日</span><span class="x">罚款逾期每日加 3%，不超本金</span></div>
+    <div class="n"><span class="v">1/2 · 13年</span><span class="x">假释：有期执行 1/2 以上；无期实际 13 年以上</span></div>
+    <div class="n"><span class="v">20 / 25 年</span><span class="x">有期并罚上限（&lt;35 年→20；≥35 年→25）</span></div>
+  </div>
+
+  <h3 class="sub"><span class="no">10.3</span>易错清单</h3>
+  <ul>
+    <li>不得以口头答复代替登记，不得推诿、拒收证据；</li>
+    <li>受案回执 / 接报案回执要交报案人，无法送达注明；</li>
+    <li><b>受案 ≠ 立案</b>，不能把回执当立案通知；</li>
+    <li>先救人、控险、保护现场，再勘验；</li>
+    <li>取证环节一般不少于两名民警；住所检查、搜查、扣押手续要齐全；</li>
+    <li>勘验检查要有笔录、图、照片 / 录像、见证人签名，拒绝签名注明；</li>
+    <li>涉案财物清单清楚、专门保管，不得擅自处理；</li>
+    <li>未成年人、女性、残疾人等特殊对象按规定通知或安排人员；</li>
+    <li>全程录音录像，注意保密和隐私；</li>
+    <li>注意管辖移送 24 小时、刑事立案审查 7/30/30 日、行政办案 30+30×2 等时限；</li>
+    <li>不予立案、不予处罚等要告知理由和救济渠道，避免程序瑕疵；</li>
+    <li><b>快办</b>：启动要<b>书面</b>告知 + 签名同意，处罚前告知<b>可以口头</b>；48 小时从“到案后”起算且不得延长；</li>
+    <li><b>传唤 ≠ 拘传</b>：行政传唤不得连续变相拘禁；刑事拘传 12/24 小时；</li>
+    <li><b>精神病鉴定</b>时间不计入刑事办案期限，最常见的陷阱项；</li>
+    <li>辨认数字：<b>人 5、照片 10、物品 5</b>；</li>
+    <li>未成年人：讯问时“<b>应当</b>”通知法定代理人到场，犯罪记录封存线是<b>5 年以下</b>；</li>
+    <li>复议管辖：2024 年起对公安处罚不服，向<b>本级人民政府</b>申请复议（60 日），诉讼<b>6 个月</b>，二者择一不前置；</li>
+    <li>罚款：<b>15 日</b>内缴纳，逾期每日加处 <b>3%</b> 且不超过本金。</li>
+  </ul>
+
+  <div class="note tip">
+    <span class="lb">💡 最终记忆框架</span>
+    <p>接报三个当场 → 现场先期处置 → 受案分类（职责 / 管辖 / 刑行）→ 调查取证（2 人、手续、清单、笔录）→ 行政处理或刑事立案 → 告知送达执行 → 涉案财物与归档。</p>
+  </div>
+</section>
+
+</div>
+
+<a class="top" href="#top" aria-label="回到顶部">↑</a>
+<footer class="foot">公安执法办案知识体系 · 手机适配版<br>办案以现行有效法律、司法解释、部门规章及当地执法规范为准</footer>
+</body>
+</html>
